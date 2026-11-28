@@ -288,7 +288,7 @@
         <div class="tv-live"><i></i>সরাসরি</div>
         <div class="tv-wall">${pics.map((p, k) => `<img class="${k ? "" : "on"}" src="${img(p)}" alt="">`).join("")}<span class="tv-wall-tag">৬ ডিসেম্বর</span></div>
         ${anchorSvg}
-        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261129c"></video>
+        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261129d"></video>
         <button type="button" class="tv-play" id="tvPlay" hidden aria-label="খবরটা চালান">▶</button>
         <div class="tv-desk"><span>সংবাদ ৬১২</span></div>
         <p class="tv-sub" id="tvSub"></p>
@@ -323,7 +323,7 @@
     playBtn.addEventListener("click", startReal);
     real.addEventListener("ended", () => { sub.classList.remove("show"); wall(); });
     // subtitles for the presenter's lines
-    const SUBS = [[0, "সবাইকে শুভেচ্ছা।"], [1.5, "আজকের বিশেষ খবর,"], [3.1, `আজ ${NAME}র জন্মদিন।`], [5.3, `শুভ জন্মদিন, ${NAME}।`]];
+    const SUBS = [[0, "সবাইকে শুভেচ্ছা।"], [2.15, "এখন দেখছেন বিশেষ সংবাদ।"], [4.88, `আজ ৬ ডিসেম্বর, ${NAME}র জন্মদিন।`], [8.22, "দিনটা উপলক্ষে শহরজুড়ে বইছে খুশির হাওয়া।"], [11.92, `আমাদের পক্ষ থেকে জানাই, শুভ জন্মদিন, ${NAME}।`]];
     real.addEventListener("timeupdate", () => {
       const cur = SUBS.filter(([t]) => real.currentTime >= t).pop();
       if (cur && sub.textContent !== cur[1]) { sub.textContent = cur[1]; sub.classList.add("show"); }
