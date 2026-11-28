@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600&family=Galada&family=Noto+Sans+Bengali:wght@500;700;800&family=Noto+Serif+Bengali:wght@700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🌻%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261128b">
-<link rel="stylesheet" href="extras.css?v=20261128b">
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="extras.css?v=20261129a">
 </head>
 <body class="is-locked">
 
@@ -124,13 +124,12 @@
       <p class="b-hint rv" id="letterHint">চিঠিটা খুলতে ক্লিক করুন</p>
       <article class="pad" id="pad" hidden>
         <header class="pad-head">
-          <span class="pad-logo" aria-hidden="true"></span>
           <span class="pad-title">মোবাশ্বিরার জন্য</span>
           <span class="pad-date" id="padDate"></span>
         </header>
         <div class="pad-body" id="padBody"></div>
         <svg class="pen" id="pen" viewBox="0 0 120 120" aria-hidden="true">
-          <g transform="rotate(-40 60 60)">
+          <g transform="rotate(40 60 60)">
             <rect x="52" y="0" width="16" height="70" rx="7" fill="#1F2B3A"/>
             <rect x="52" y="58" width="16" height="9" fill="#C9A24B"/>
             <rect x="66" y="6" width="3" height="40" rx="1.5" fill="#C9A24B"/>
@@ -232,6 +231,10 @@
   </div>
 </main>
 
+<button type="button" class="snd-btn" id="sndBtn" aria-label="শব্দ বন্ধ করুন" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="snd-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="snd-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
 <!-- Meet sheet -->
 <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-inner">
@@ -258,9 +261,10 @@
   <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="পরের ছবি">›</button>
 </dialog>
 
-<script src="data/content.js?v=20261128b"></script>
-<script src="data/meets.js?v=20261128b"></script>
-<script src="app.js?v=20261128b"></script>
-<script src="extras.js?v=20261128b"></script>
+<script src="data/content.js?v=20261129a"></script>
+<script src="data/meets.js?v=20261129a"></script>
+<script src="sfx.js?v=20261129a"></script>
+<script src="app.js?v=20261129a"></script>
+<script src="extras.js?v=20261129a"></script>
 </body>
 </html>

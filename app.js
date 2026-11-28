@@ -77,7 +77,7 @@
     if (left === posterDay) return;
     posterDay = left;
     $("#posterBtnDay").textContent = bn(dhakaNow.getUTCDate());
-    posterImg.src = `assets/posters/d${left}.jpg?v=20261128b`;
+    posterImg.src = `assets/posters/d${left}.jpg?v=20261129a`;
     posterImg.alt = `আর ${bn(left)} দিনের পোস্টার`;
   }
   function closePoster() { posterView.hidden = true; posterBtn.focus({ preventScroll: true }); }
@@ -89,7 +89,7 @@
   /* ---------- Appointment letter (until the gift opens) ---------- */
   function openLetter() {
     const li = $("#letterImg");
-    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261128b";
+    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261129a";
     letterView.hidden = false; letterView.scrollTop = 0; $("#letterClose").focus();
   }
   function closeLetter() { letterView.hidden = true; letterBtn.focus({ preventScroll: true }); }
@@ -129,16 +129,16 @@
 
   /* Happy Birthday tune, played as a soft music box (the melody is public domain) */
   function playHappyBirthday() {
-    const AC = window.AudioContext || window.webkitAudioContext;
+    const S = window.SFX, AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    const ac = new AC();
+    const ac = S ? S.ctx() : new AC();
     const beat = 0.44;
     const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
     const tune = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
                   ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
                   ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
                   ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];
-    const master = ac.createGain(); master.gain.value = 0.22; master.connect(ac.destination);
+    const master = ac.createGain(); master.gain.value = 0.22; master.connect(S ? S.out() : ac.destination);
     let t = ac.currentTime + 0.25;
     tune.forEach(([n, d]) => {
       const len = d * beat;
@@ -153,7 +153,8 @@
       });
       t += len;
     });
-    setTimeout(() => ac.close && ac.close(), (t - ac.currentTime + 2) * 1000);
+    if (!S) setTimeout(() => ac.close && ac.close(), (t - ac.currentTime + 2) * 1000);
+    return t - ac.currentTime;
   }
 
   /* reveal on scroll */
@@ -181,7 +182,10 @@
     if (gBox.classList.contains("open")) return;
     gBox.classList.add("open");
     $("#gHint").textContent = "";
-    playHappyBirthday();
+    const S = window.SFX;
+    if (S) { S.whoosh(0.9, 400, 3000, 0.3); S.sparkle(); S.music.duck(true, 0); }
+    const tuneLen = playHappyBirthday() || 11;
+    if (S) setTimeout(() => { S.music.start(); S.music.duck(false); }, (tuneLen + 0.8) * 1000);
     setTimeout(() => {
       gIntro.classList.add("flash");
       const hb = $("#hbText"); hb.textContent = "Happy Birthday to you"; hb.classList.add("show");
@@ -228,6 +232,7 @@
   $("#envelope").addEventListener("click", function () {
     if (this.classList.contains("open")) return;
     this.classList.add("open");
+    if (window.SFX) SFX.paper();
     $("#letterHint").textContent = "";
     setTimeout(() => {
       this.hidden = true; pad.hidden = false;
@@ -273,6 +278,7 @@
       pen.style.transition = `transform ${dur}ms linear`;
       pen.style.transform = `translate(${x1}px, ${y - 2}px)`;
       w.style.setProperty("--dur", dur + "ms");
+      if (window.SFX) SFX.scribble(dur);
       w.classList.add("writing");
       // keep the pen in view unless she is scrolling by herself
       if (!userScrolled && r.bottom > innerHeight - 90) window.scrollBy({ top: r.bottom - innerHeight + 200, behavior: "smooth" });
@@ -315,10 +321,16 @@
       $("#cakeHint").textContent = "";
       $("#cakeDone").hidden = false;
       if (!calm) { burst($("#cakeWrap")); setTimeout(petalRain, 400); }
+      if (window.SFX) { SFX.chime(); SFX.applause(3.5); }
     }
   }
-  $("#candles").addEventListener("click", (e) => blow(e.target.closest(".candle")));
-  $(".cake-svg").addEventListener("click", () => blow($(".candle:not(.out)")));
+  function blowAll() {
+    if (!lit) return;
+    if (window.SFX) SFX.blow();
+    $$(".candle:not(.out)").forEach((c, k) => setTimeout(() => blow(c), k * 70));
+  }
+  $("#candles").addEventListener("click", blowAll);
+  $(".cake-svg").addEventListener("click", blowAll);
   function resetCake() {
     $$(".candle").forEach((c) => c.classList.remove("out"));
     lit = CANDLES; $("#cakeGlow").style.opacity = "1";
@@ -338,6 +350,15 @@
 
   $$("#bday .rv").forEach((el) => { if (!el.closest("#bHero")) watch(el); });
   if (params.get("preview") === "open" && params.has("skipgift")) { gIntro.hidden = true; document.body.classList.remove("gift-on"); $$("#bHero .rv").forEach((el) => el.classList.add("in")); playWish(); }
+
+  /* sound: mute button, and soft music once she is past the gift box */
+  const sndBtn = $("#sndBtn");
+  const paintSnd = () => { const m = window.SFX && SFX.muted; sndBtn.classList.toggle("off", !!m); sndBtn.setAttribute("aria-pressed", String(!!m)); sndBtn.setAttribute("aria-label", m ? "শব্দ চালু করুন" : "শব্দ বন্ধ করুন"); };
+  if (window.SFX) {
+    paintSnd();
+    sndBtn.addEventListener("click", () => { SFX.setMuted(!SFX.muted); paintSnd(); if (!SFX.muted && gIntro.hidden) SFX.music.start(); });
+    document.addEventListener("pointerdown", () => { if (gIntro.hidden && document.body.classList.contains("is-open") && !SFX.music.on) SFX.music.start(); }, true);
+  } else sndBtn.hidden = true;
 
 
   /* ---------- effects ---------- */
