@@ -372,3 +372,11 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 .yt-desc p { margin: .45rem 0 0; line-height: 1.55; }
 .yt-cred { font-size: .7rem; color: #555; }
 .yt-cred a { color: #065FD4; }
+
+/* real presenter video in the TV */
+.tv-real { position: absolute; left: 0; right: 0; top: 0; bottom: 5.8rem; width: 100%; height: calc(100% - 5.8rem); object-fit: cover; object-position: 50% 30%; z-index: 3; display: none; background: #08173A; }
+.xp-tv.real .tv-real { display: block; }
+.xp-tv.real .tv-anchor, .xp-tv.real .tv-desk, .xp-tv.real .tv-wall { display: none; }
+.xp-tv.real .tv-sub { bottom: 6.4rem; z-index: 4; }
+.tv-play { position: absolute; left: 50%; top: 42%; z-index: 5; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; border: 0; border-radius: 50%; background: rgba(196,22,28,.92); color: #fff; font-size: 1.8rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.tv-play[hidden] { display: none; }

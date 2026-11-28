@@ -288,6 +288,8 @@
         <div class="tv-live"><i></i>সরাসরি</div>
         <div class="tv-wall">${pics.map((p, k) => `<img class="${k ? "" : "on"}" src="${img(p)}" alt="">`).join("")}<span class="tv-wall-tag">৬ ডিসেম্বর</span></div>
         ${anchorSvg}
+        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261129c"></video>
+        <button type="button" class="tv-play" id="tvPlay" hidden aria-label="খবরটা চালান">▶</button>
         <div class="tv-desk"><span>সংবাদ ৬১২</span></div>
         <p class="tv-sub" id="tvSub"></p>
         <div class="tv-lower"><span class="tv-tag">ব্রেকিং নিউজ</span><p class="tv-head">${HEAD}</p></div>
@@ -312,7 +314,21 @@
       const ims = $$(".tv-wall img", stage);
       later(function cycle() { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); later(cycle, 2600); }, 1200);
     };
-    later(next, calm ? 100 : 4300);
+    // a real presenter video, when assets/video/news.mp4 exists; otherwise the drawn presenter reads
+    const real = $("#tvReal"), playBtn = $("#tvPlay");
+    let hasReal = false;
+    real.addEventListener("loadeddata", () => { hasReal = true; stage.classList.add("real"); }, { once: true });
+    real.addEventListener("error", () => real.remove(), { once: true });
+    const startReal = () => { playBtn.hidden = true; real.play().catch(() => { playBtn.hidden = false; }); };
+    playBtn.addEventListener("click", startReal);
+    real.addEventListener("ended", () => { sub.classList.remove("show"); wall(); });
+    // subtitles for the presenter's lines
+    const SUBS = [[0, "সবাইকে শুভেচ্ছা।"], [1.5, "আজকের বিশেষ খবর,"], [3.1, `আজ ${NAME}র জন্মদিন।`], [5.3, `শুভ জন্মদিন, ${NAME}।`]];
+    real.addEventListener("timeupdate", () => {
+      const cur = SUBS.filter(([t]) => real.currentTime >= t).pop();
+      if (cur && sub.textContent !== cur[1]) { sub.textContent = cur[1]; sub.classList.add("show"); }
+    });
+    later(() => (hasReal ? startReal() : next()), calm ? 100 : 4300);
   }
 
   /* ---------------- 6. stadium big screen ---------------- */
