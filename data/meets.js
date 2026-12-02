@@ -904,6 +904,6 @@ window.MEETS = [
     ],
     "video": "meet51",
     "poster": "meet51",
-    "best": false
+    "best": true
   }
 ];
