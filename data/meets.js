@@ -880,5 +880,22 @@ window.MEETS = [
       "m50-food"
     ],
     "best": true
+  },
+  {
+    "n": 51,
+    "date": "2026-12-02",
+    "items": [
+      "Birthday celebrate"
+    ],
+    "note": "",
+    "photos": [
+      "m51-smile",
+      "m51-laugh",
+      "m51-shy",
+      "m51-sit2"
+    ],
+    "video": "meet51",
+    "poster": "meet51",
+    "best": false
   }
 ];

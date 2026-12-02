@@ -26,6 +26,8 @@ window.CONTENT = {
 
   // চিঠির আগে: টোকা দিলে একটা একটা করে সরে যাবে (cap খালি রাখলে কোনো লেখা দেখাবে না)
   stack: [
+    { img: "m51-smile", cap: "" },
+    { img: "m51-laugh", cap: "" },
     { img: "b-kashful-smile", cap: "" },
     { img: "blue-jhumka", cap: "" },
     { img: "b-pink-garden", cap: "" },
@@ -34,7 +36,9 @@ window.CONTENT = {
     { img: "glasses-chin", cap: "" },
     { img: "b-door", cap: "" },
     { img: "b-pensive", cap: "" },
-    { img: "m38-swing", cap: "" }
+    { img: "m38-swing", cap: "" },
+    { img: "m51-sit2", cap: "" },
+    { img: "m51-shy", cap: "" }
   ],
 
   // চিঠির পরে: ছড়ানো ছবি, আঙুল দিয়ে সরানো যায়
@@ -50,7 +54,8 @@ window.CONTENT = {
     "2026-08": "m32-kitkat",
     "2026-09": "m38-kash1",
     "2026-10": "m47-sunflower",
-    "2026-11": "m49-letter"
+    "2026-11": "m49-letter",
+    "2026-12": "m51-smile"
   },
 
   // সাদা শাড়ির দিনের পুরো ফিল্ম-রোল (২৬ সেপ্টেম্বরের দেখার সাথে দেখায়)

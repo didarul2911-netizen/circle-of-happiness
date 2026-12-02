@@ -380,3 +380,34 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 .xp-tv.real .tv-sub { bottom: 6.4rem; z-index: 4; }
 .tv-play { position: absolute; left: 50%; top: 42%; z-index: 5; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; border: 0; border-radius: 50%; background: rgba(196,22,28,.92); color: #fff; font-size: 1.8rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 .tv-play[hidden] { display: none; }
+
+/* magazine: 2 December page */
+.mg-d2 { background: #FFF3D6; }
+.d2-h { position: absolute; top: 3%; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--display); font-size: clamp(1.9rem, 10vw, 2.7rem); color: #B83F72; }
+.d2-s { position: absolute; top: 13%; left: 0; right: 0; margin: 0; text-align: center; font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: .85rem; color: #6B4A2A; }
+.d2-ph img { position: absolute; object-fit: cover; object-position: 50% 22%; border: .35rem solid #fff; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+.d2-ph .a { left: 6%; top: 22%; width: 52%; height: 44%; transform: rotate(-4deg); }
+.d2-ph .b { right: 6%; top: 30%; width: 40%; height: 34%; transform: rotate(5deg); }
+.d2-ph .c { left: 22%; bottom: 4%; width: 54%; height: 32%; transform: rotate(-2deg); }
+
+/* video page: up next */
+.yt-next { margin-top: .9rem; }
+.yt-next h4 { margin: 0 0 .5rem; font-size: .9rem; font-weight: 800; }
+.yt-item { display: flex; gap: .6rem; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.yt-item + .yt-item { margin-top: .55rem; }
+.yt-th { position: relative; flex: none; width: 42%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; background: #000; }
+.yt-th img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.yt-th span { position: absolute; right: .25rem; bottom: .25rem; padding: 0 .3rem; border-radius: .2rem; background: rgba(0,0,0,.8); color: #fff; font-size: .68rem; font-weight: 700; }
+.yt-it { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.yt-it b { font-size: .85rem; line-height: 1.35; }
+.yt-it small { font-size: .72rem; color: #606060; }
+.yt-item.on .yt-th { outline: 3px solid #FF0033; }
+.yt-player video { object-fit: contain; }
+
+/* her own words, before the ending */
+.b-talk .talk-card { position: relative; width: min(74vw, 17rem); margin: 1.3rem auto 0; padding: .6rem .6rem 2.4rem; background: #FFFDF8; box-shadow: 0 16px 28px rgba(40,40,20,.28); transform: rotate(-2deg); }
+.b-talk .talk-card video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+.b-talk .talk-card .tape { left: 50%; }
+.b-talk .talk-play { position: absolute; left: 50%; top: 45%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border: 0; border-radius: 50%; background: rgba(217,87,140,.92); color: #fff; font-size: 1.5rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.b-talk .talk-play[hidden] { display: none; }
+.b-talk .talk-cap { position: absolute; left: 0; right: 0; bottom: .55rem; margin: 0; text-align: center; font-family: var(--display); font-size: 1.15rem; color: var(--churi); }
