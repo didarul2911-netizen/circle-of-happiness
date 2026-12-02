@@ -885,7 +885,15 @@ window.MEETS = [
     "n": 51,
     "date": "2026-12-02",
     "items": [
-      "Birthday celebrate"
+      "Pizzagram (Mohanogor)",
+      "Birthday Celebration",
+      "Birthday Gifts",
+      "Long video on gifts opening",
+      "Pizza",
+      "Cold Coffee",
+      "Pasta",
+      "Hete + Rickshay basha",
+      "Bashar Samne Flower"
     ],
     "note": "",
     "photos": [
