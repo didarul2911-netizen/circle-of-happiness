@@ -15,8 +15,7 @@
       <button type="button" class="bc" id="bdayCard" aria-label="কার্ডটা খুলুন">
         <span class="bc-inside">
           <span class="hb">
-            ${sun("hb-sun s1")}${sun("hb-sun s2")}${sun("hb-sun s3")}
-            <span class="hb-happy">Happy</span>
+                        <span class="hb-happy">Happy</span>
             <span class="hb-birth">BIRTHDAY</span>
             <span class="hb-to"><i></i>to<i></i></span>
             <span class="hb-you">You</span>

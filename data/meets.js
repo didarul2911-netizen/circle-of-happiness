@@ -923,7 +923,8 @@ window.MEETS = [
     ],
     "note": "",
     "photos": [
-      "m52-smile",
+      "m52-best",
+      "m52-chin",
       "m52-churi",
       "m52-hide",
       "m52-street"

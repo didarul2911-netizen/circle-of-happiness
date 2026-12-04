@@ -87,7 +87,7 @@
 
   /* ---------------- 1. search page with live typing ---------------- */
   const GCOL = ["#4285F4", "#EA4335", "#FBBC05", "#4285F4", "#34A853", "#EA4335"];
-  const logo = (cls) => `<span class="${cls}">${chunks(NAME).map((c, i) => `<span style="color:${GCOL[i % GCOL.length]}">${c}</span>`).join("")}</span>`;
+  const logo = (cls) => `<img class="${cls} g-real" src="assets/img/google.svg" alt="Google">`;
   const key = (kind) => sfx((x) => x.key(kind));
   function google() {
     stage.innerHTML = `
@@ -136,8 +136,7 @@
         <p class="gr-sub">রবিবার, ৬ ডিসেম্বর</p>
       </div>
       <div class="gr-imgs">${pics.map((p) => `<img src="${img(p)}" alt="" loading="lazy">`).join("")}</div>
-      <article class="gr-item"><p class="gr-site">প্রথম আলো</p><h4>${HEAD}</h4><p>শহরজুড়ে উৎসবের আমেজ।</p></article>
-      <article class="gr-item"><p class="gr-site">My Favourite Notification</p><h4>শুভ জন্মদিন, ${NAME}</h4><p>Life is so beautiful with you..</p></article>`;
+      <article class="gr-item"><p class="gr-site">প্রথম আলো</p><h4>${HEAD}</h4><p>শহরজুড়ে উৎসবের আমেজ।</p></article>`;
     r.scrollTop = 0;
     sfx((x) => { x.chime(); x.sparkle(); for (let k = 0; k < 6; k++) setTimeout(() => x.pop(), 200 + k * 160); });
     if (!calm) confetti(r);
@@ -164,7 +163,8 @@
       return `<rect x="${x}" y="${400 - h}" width="${w}" height="${h}" fill="#1B2036"/>${win}`;
     }).join("");
     stage.innerHTML = `
-      <div class="bb-scene">
+      <div class="bb-scene bb-real">
+        <video class="bb-vid" muted loop autoplay playsinline preload="auto" src="assets/video/street.mp4?v=20261205d"></video>
         <div class="bb-sky"></div>
         <svg class="bb-city" viewBox="0 0 860 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}</svg>
         <div class="bb-board">
@@ -221,12 +221,11 @@
         <figure class="w-s1"><img src="${img("b-snap-pink")}" alt=""></figure><figure class="w-s2"><img src="${img("glasses-chin")}" alt=""></figure>
         <span class="mg-stk s1">♥</span><span class="mg-stk s2">✦</span><p class="w-note">সুচিস্মিতা</p></div>`,
       `<div class="mg-play" style="--bg:url(${img("blue-jhumka")})"><div class="p-art"><img src="${img("blue-jhumka")}" alt=""></div>
-        <p class="p-now">NOW PLAYING</p><p class="p-song">Tujhe Dekha To</p><p class="p-by">My Circle of Happiness</p>
+        <p class="p-now">NOW PLAYING</p><p class="p-song">Aaram Aata Hai Deedar Se Tere</p><p class="p-by">My Circle of Happiness</p>
         <div class="p-bar"><i></i></div><div class="p-ctl"><span>⏮</span><b>⏸</b><span>⏭</span></div></div>`,
       `<div class="mg-moments"><p class="m-h">OUR MOMENTS</p><p class="m-s">· our memories ·</p>
-        <div class="m-heart"><img src="${img("m38-swing")}" alt=""></div>
-        <div class="m-col"><img src="${img("m15-pensive")}" alt=""><img src="${img("m40-smile")}" alt=""><img src="${img("m24-smile")}" alt=""></div></div>`,
-      `<div class="mg-d2 mg-dress"><p class="d2-h">জন্মদিনের সাজ</p><p class="d2-s">লাল জামা, গোলাপি ওড়না</p>
+        <div class="m-mosaic">${["m52-best", "m38-swing", "d-up", "m51-laugh", "b-kashful-smile"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
+      `<div class="mg-d2 mg-dress"><p class="d2-h">জন্মদিনের সাজ</p>
         <div class="d2-ph"><img class="a" src="${img("d-window")}" alt=""><img class="b" src="${img("d-back")}" alt=""><img class="c" src="${img("d-peek")}" alt=""></div>
         <span class="mg-stk s3">♥</span></div>`,
       `<div class="mg-d2"><p class="d2-h">২ ডিসেম্বর</p><p class="d2-s">জন্মদিনের আগের জন্মদিন</p>
@@ -235,7 +234,7 @@
       `<div class="mg-grid"><p class="g-h">সাদা শাড়ি, কাশফুল</p>
         <div class="g-ph">${["b-kashful-smile", "b-deck-smile", "b-door", "m38-kash2", "m38-side", "m38-garden"].map((p, k) => `<img src="${img(p)}" alt="" style="--r:${[-4, 3, -2, 4, -3, 2][k]}deg">`).join("")}</div>
         <span class="mg-stk s3">♥</span><span class="mg-stk s4">♥</span></div>`,
-      `<div class="mg-end"><p class="e-h">Happy<br>Birthday</p><img src="${img("b-pensive")}" alt=""><p class="e-w">শুভ জন্মদিন, ${NAME}</p><p class="e-s">${C.signature}</p></div>`
+      `<div class="mg-end"><p class="e-h">Happy<br>Birthday</p><img src="${img("d-up")}" alt=""><p class="e-w">শুভ জন্মদিন, ${NAME}</p><p class="e-s">${C.signature}</p></div>`
     ];
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
@@ -279,62 +278,43 @@
       <ellipse class="tv-mouth" cx="100" cy="98" rx="7" ry="2.4" fill="#A9444F"/>
     </svg>`;
   function tv() {
-    const lines = [
-      "সবাইকে শুভেচ্ছা। এখন দেখছেন বিশেষ সংবাদ।",
-      `আজ ৬ ডিসেম্বর, ${NAME}র জন্মদিন।`,
-      "দিনটা উপলক্ষে শহরজুড়ে বইছে খুশির হাওয়া।",
-      `আমাদের পক্ষ থেকে জানাই, শুভ জন্মদিন, ${NAME}।`
-    ];
-    const pics = [C.heroPhoto, "d-dupatta", "m52-smile", "m51-smile", "d-neck", "m51-laugh", "b-kashful-smile"];
+    const subs = [[0.1, "সবাইকে শুভেচ্ছা।"], [2.33, "এখন দেখছেন বিশেষ সংবাদ।"], [5.27, `আজ ৬ ডিসেম্বর, ${NAME}র জন্মদিন।`], [8.85, "দিনটা উপলক্ষে শহরজুড়ে বইছে খুশির হাওয়া।"], [12.84, `আমাদের পক্ষ থেকে জানাই, শুভ জন্মদিন, ${NAME}।`]];
+    const pics = [C.heroPhoto, "d-dupatta", "m52-best", "m51-laugh", "b-kashful-smile", "d-neck"];
     const tick = ["আজ " + NAME + "র জন্মদিন", "শহরজুড়ে উৎসবের আমেজ", "সারাদিন রোদ ঝলমলে, মন ভালো থাকার সম্ভাবনা শতভাগ", "সন্ধ্যায় কেক কাটা হবে"].join("  ●  ");
     stage.innerHTML = `
-      <div class="tv-scene">
-        <div class="tv-studio"><div class="tv-ring"></div><div class="tv-floor"></div></div>
-        <div class="tv-brand"><b>সংবাদ</b><span>৬১২</span></div>
-        <div class="tv-live"><i></i>সরাসরি</div>
-        <div class="tv-wall">${pics.map((p, k) => `<img class="${k ? "" : "on"}" src="${img(p)}" alt="">`).join("")}<span class="tv-wall-tag">৬ ডিসেম্বর</span></div>
-        ${anchorSvg}
-        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261205b"></video>
-        <button type="button" class="tv-play" id="tvPlay" hidden aria-label="খবরটা চালান">▶</button>
-        <div class="tv-desk"><span>সংবাদ ৬১২</span></div>
-        <p class="tv-sub" id="tvSub"></p>
-        <div class="tv-lower"><span class="tv-tag">ব্রেকিং নিউজ</span><p class="tv-head">${HEAD}</p></div>
-        <div class="tv-ticker"><span class="tv-tk-l">শিরোনাম</span><div class="tv-tk"><p>${tick}  ●  ${tick}  ●  </p></div></div>
-        <div class="tv-static"></div>
+      <div class="tv2-room">
+        <div class="tv2-lamp"></div>
+        <div class="tv2-set">
+          <div class="tv2-screen">
+            ${pics.map((p, k) => `<img class="tv2-sl${k ? "" : " on"}" src="${img(p)}" alt="">`).join("")}
+            <div class="tv2-shade"></div>
+            <div class="tv2-title" id="tv2Title"><p class="t1">শুভ জন্মদিন</p><p class="t2">${NAME}</p><p class="t3">৬ ডিসেম্বর</p></div>
+            <div class="tv2-bug"><b>সংবাদ</b><span>৬১২</span></div>
+            <div class="tv2-live"><i></i>সরাসরি</div>
+            <div class="tv2-lower"><span class="tv2-tag">ব্রেকিং নিউজ</span><p class="tv2-head">${HEAD}</p></div>
+            <div class="tv2-tick"><div><p>${tick}  ●  ${tick}  ●  </p></div></div>
+            <div class="tv-static"></div>
+          </div>
+          <div class="tv2-brand">● TV</div>
+        </div>
+        <div class="tv2-stand"></div>
+        <div class="tv2-cabinet"></div>
+        <p class="tv2-sub" id="tvSub"></p>
+        <audio id="tvVo" preload="auto" src="assets/audio/news-vo.mp3?v=20261205d"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
     later(() => stage.classList.add("breaking"), calm ? 0 : 1300);
-    const sub = $("#tvSub"), mouth = stage;
-    let k = 0;
-    const next = () => {
-      if (k >= lines.length) { sub.classList.remove("show"); mouth.classList.remove("talk"); return wall(); }
-      const text = lines[k++];
-      sub.textContent = text; sub.classList.add("show");
-      const done = () => { mouth.classList.remove("talk"); later(next, 450); };
-      const spoke = window.SFX && SFX.say(text, () => mouth.classList.add("talk"), done);
-      if (!spoke) { mouth.classList.add("talk"); later(done, 600 + chunks(text).length * 85); }
-    };
+    const ims = $$(".tv2-sl", stage);
     let w = 0;
-    const wall = () => {
-      const ims = $$(".tv-wall img", stage);
-      later(function cycle() { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); later(cycle, 2600); }, 1200);
-    };
-    // a real presenter video, when assets/video/news.mp4 exists; otherwise the drawn presenter reads
-    const real = $("#tvReal"), playBtn = $("#tvPlay");
-    let hasReal = false;
-    real.addEventListener("loadeddata", () => { hasReal = true; stage.classList.add("real"); }, { once: true });
-    real.addEventListener("error", () => real.remove(), { once: true });
-    const startReal = () => { playBtn.hidden = true; real.play().catch(() => { playBtn.hidden = false; }); };
-    playBtn.addEventListener("click", startReal);
-    real.addEventListener("ended", () => { sub.classList.remove("show"); wall(); });
-    // subtitles for the presenter's lines
-    const SUBS = [[0, "সবাইকে শুভেচ্ছা।"], [2.15, "এখন দেখছেন বিশেষ সংবাদ।"], [4.88, `আজ ৬ ডিসেম্বর, ${NAME}র জন্মদিন।`], [8.22, "দিনটা উপলক্ষে শহরজুড়ে বইছে খুশির হাওয়া।"], [11.92, `আমাদের পক্ষ থেকে জানাই, শুভ জন্মদিন, ${NAME}।`]];
-    real.addEventListener("timeupdate", () => {
-      const cur = SUBS.filter(([t]) => real.currentTime >= t).pop();
+    later(function cycle() { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); later(cycle, 3200); }, 3200);
+    const vo = $("#tvVo"), sub = $("#tvSub");
+    vo.addEventListener("timeupdate", () => {
+      const cur = subs.filter(([t]) => vo.currentTime >= t).pop();
       if (cur && sub.textContent !== cur[1]) { sub.textContent = cur[1]; sub.classList.add("show"); }
     });
-    later(() => (hasReal ? startReal() : next()), calm ? 100 : 4300);
+    vo.addEventListener("ended", () => { later(() => sub.classList.remove("show"), 1200); $("#tv2Title").classList.add("again"); });
+    later(() => { $("#tv2Title").classList.add("out"); if (!(window.SFX && SFX.muted)) vo.play().catch(() => {}); }, calm ? 200 : 3400);
   }
 
   /* ---------------- 6. stadium big screen ---------------- */
@@ -347,12 +327,15 @@
     </svg>`;
   function stadium() {
     stage.innerHTML = `
-      <div class="st-scene">
+      <div class="st-scene st-real">
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205d"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205d"></video></div>
+        <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
         <div class="st-screen">
           <div class="st-in">
-            <div class="st-card on"><img src="${img("m52-smile")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
+            <div class="st-card on"><img src="${img("m52-best")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
             <div class="st-card">${jersey}</div>
             <div class="st-card st-text"><p>শুভ জন্মদিন</p><p class="st-big">${NAME}</p><p class="st-dt">৬ ডিসেম্বর</p></div>
           </div>
@@ -383,7 +366,8 @@
       return `<rect x="${x}" y="${200 - h}" width="${w}" height="${h}" fill="#0B1024"/>${win}`;
     }).join("");
     stage.innerHTML = `
-      <div class="fw-scene">
+      <div class="fw-scene fw-real">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205d" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>
@@ -394,7 +378,7 @@
     const cv = $("#fwCv"), g = cv.getContext("2d");
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     let W = 0, H = 0, WL = 0;
-    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); WL = H * 0.74; };
+    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); WL = H * 0.6; };
     size();
     const parts = [], rockets = [];
     const HUES = [45, 330, 200, 120, 280, 15];
@@ -483,10 +467,11 @@
   /* ---------------- 8. phone notifications at midnight ---------------- */
   function notif() {
     const items = [
-      ["ক্যালেন্ডার", "#E8412C", "📅", "আজ " + NAME + "র জন্মদিন"],
-      ["আবহাওয়া", "#3B82F6", "☀", "আজ সারাদিন রোদ ঝলমলে, মন ভালো থাকার সম্ভাবনা শতভাগ"],
-      ["রিমাইন্ডার", "#F59E0B", "⏰", "আজ সারাদিন একটু বেশি হাসতে হবে"],
-      ["বার্তা", "#22C55E", "✉", "শুভ জন্মদিন! শুভ জন্মদিন! শুভ জন্মদিন!"]
+      ["Baba", "#2563EB", "B", "শুভ জন্মদিন মা। অনেক অনেক দোয়া রইল।"],
+      ["Maa", "#DB2777", "M", "শুভ জন্মদিন আম্মু, সবসময় ভালো থেকো।"],
+      ["Roopkotha", "#7C3AED", "R", "শুভ জন্মদিন! 🎂🎉"],
+      ["Octopus", "#EA580C", "O", "শুভ জন্মদিন জান ❤️"],
+      ["Sharmin", "#059669", "S", "Happy Birthday! খুব সুন্দর একটা বছর কাটুক 🎈"]
     ];
     stage.innerHTML = `
       <div class="nt-phone" style="--bg:url(${img("d-dupatta")})">
@@ -507,13 +492,13 @@
     };
     items.forEach(([app, col, ic, text], k) => later(() => {
       sfx((x) => x.ping());
-      add(`<span class="nt-app" style="background:${col}">${ic}</span><div><p class="nt-h"><b>${app}</b><span>এখন</span></p><p class="nt-t">${text}</p></div>`);
-    }, (calm ? 100 : 1200) + k * 1500));
+      add(`<span class="nt-app nt-ini" style="background:${col}">${ic}</span><div><p class="nt-h"><b>${app}</b><span>এখন</span></p><p class="nt-t">${text}</p></div>`);
+    }, (calm ? 100 : 1000) + k * 1300));
     later(() => {
       sfx((x) => { x.chime(); x.sparkle(); });
       add(`<img class="nt-av" src="${img(C.heroPhoto)}" alt=""><div><p class="nt-h"><b>My Favourite Notification</b><span>এখন</span></p><p class="nt-t">শুভ জন্মদিন, ${NAME} ♡</p></div>`, "fav");
       if (!calm) confetti($(".nt-phone", stage));
-    }, (calm ? 200 : 1200) + items.length * 1500 + 600);
+    }, (calm ? 200 : 1000) + items.length * 1300 + 600);
   }
 
 })();

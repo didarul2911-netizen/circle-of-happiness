@@ -77,7 +77,7 @@
     if (left === posterDay) return;
     posterDay = left;
     $("#posterBtnDay").textContent = bn(dhakaNow.getUTCDate());
-    posterImg.src = `assets/posters/d${left}.jpg?v=20261205b`;
+    posterImg.src = `assets/posters/d${left}.jpg?v=20261205d`;
     posterImg.alt = `আর ${bn(left)} দিনের পোস্টার`;
   }
   function closePoster() { posterView.hidden = true; posterBtn.focus({ preventScroll: true }); }
@@ -89,7 +89,7 @@
   /* ---------- Appointment letter (until the gift opens) ---------- */
   function openLetter() {
     const li = $("#letterImg");
-    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205b";
+    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205d";
     letterView.hidden = false; letterView.scrollTop = 0; $("#letterClose").focus();
   }
   function closeLetter() { letterView.hidden = true; letterBtn.focus({ preventScroll: true }); }
@@ -214,7 +214,7 @@
   /* 1. Wish */
   $("#heroImg").src = img(C.heroPhoto);
   $("#heroName").textContent = C.name;
-  $("#heroLine").textContent = `পরিচয়ের ${ord(dayNo)} দিন`;
+  $("#heroLine").remove();
   $("#heroDate").textContent = fmtDate(C.birthday) + " " + bn(by);
   // split into grapheme-ish chunks so Bangla vowel signs stay with their letter
   const chunks = (w) => w.match(/[ঀ-৿](?:[া-ৌৗঁ-ঃ্][ঀ-৿]?)*|./g) || [w];
