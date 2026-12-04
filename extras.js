@@ -291,7 +291,7 @@
         <div class="tv-live"><i></i>সরাসরি</div>
         <div class="tv-wall">${pics.map((p, k) => `<img class="${k ? "" : "on"}" src="${img(p)}" alt="">`).join("")}<span class="tv-wall-tag">৬ ডিসেম্বর</span></div>
         ${anchorSvg}
-        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261203b"></video>
+        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261205a"></video>
         <button type="button" class="tv-play" id="tvPlay" hidden aria-label="খবরটা চালান">▶</button>
         <div class="tv-desk"><span>সংবাদ ৬১২</span></div>
         <p class="tv-sub" id="tvSub"></p>

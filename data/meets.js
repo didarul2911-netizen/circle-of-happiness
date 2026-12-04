@@ -895,15 +895,41 @@ window.MEETS = [
       "Hete + Rickshay basha",
       "Bashar Samne Flower"
     ],
-    "note": "",
+    "note": "অনেক অনেক দিনের প্রতীক্ষার একটুখানি অবসান। দুই মাসেরও বেশি সময় নিয়ে একটু একটু প্ল্যান করে কিছু জিনিস জমানো। যখন যেখানে গিয়েছি, যখন সামনে যা দেখেছি.. সবকিছুতে আপনাকে নিয়ে ভাবনা ছিল। মনে হচ্ছিলো.. দুনিয়ার সব পছন্দের জিনিস কিনে ফেলি আপনার জন্য। রয়ে সয়ে আপনার কমফোর্ট এবং Convenience এর কথা চিন্তা করে যখন যা পেরেছি.. ম্যানেজ করার চেষ্টা করেছি। কিছু জিনিস খুঁজে পেতে অনলাইনে অনেক খুঁজেছি, অনেক পেজে কথা বলেছি.. বেস্ট জিনিসটা যেনো পাই সে চেষ্টা করেছি।\nআর এতসব কিছুর পর সবগুলো বসে বসে Wrapping করেছি। আপনি এগুলো খুলে খুলে দেখবেন, আপনার ভুবন ভুলানো মায়াবী এক্সপ্রেশন দেখবো.. এরকম টা চেয়েছি।\nযখন আপনার সামনে রেখেছি.. যখন আপনি দেখতেছিলেন.. যখন আপনার ভালো লাগতেছিল.. এটা বেস্ট একটা অনুভুতি। এর মত সুন্দর অনুভূতি আর হয় না..\nএগুলোর মধ্যদিয়ে আপনার হাসিমুখ দেখা.. একটা মুহূর্ত আপনার ভালো লাগার কারণ হতে পারা.. আমার জীবন এখানেই পরিপূর্ণ..\nI am so grateful to you. Thank you..",
     "photos": [
       "m51-smile",
       "m51-laugh",
       "m51-shy",
-      "m51-sit2"
+      "m51-sit2",
+      "m51-gifts1",
+      "m51-gifts2"
     ],
     "video": "meet51",
     "poster": "meet51",
     "best": true
+  },
+  {
+    "n": 52,
+    "date": "2026-12-03",
+    "items": [
+      "Pizzagram (Mohanogor)",
+      "aamar deya Maroon dress pore asha",
+      "black tip hariye felay maroon tip niye jawa",
+      "kitkat",
+      "Mobile a record kore tip pora",
+      "Pashapashi boshe birthday video preview dekhano ekbar",
+      "rastay pic tola",
+      "Bashar samne flower"
+    ],
+    "note": "",
+    "photos": [
+      "m52-smile",
+      "m52-churi",
+      "m52-hide",
+      "m52-street"
+    ],
+    "video": "meet52",
+    "poster": "meet52",
+    "best": false
   }
 ];
