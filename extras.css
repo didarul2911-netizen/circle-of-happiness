@@ -674,10 +674,6 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 .bc-msg { font-size: 10pt !important; line-height: 1.55 !important; }
 .pad { --lh: 1.7rem; }
 .pad-body { font-size: 10pt !important; }
-/* billboard stands at one side of the road, angled like the sample */
-.bb-dhaka .led-board { left: 3%; top: 7%; width: min(66vw, 24rem); transform: perspective(700px) rotateY(26deg); transform-origin: left center; }
-.bb-dhaka .bb-pole { left: 22%; top: 34%; height: 46%; width: .9rem; transform: none; }
-.bb-dhaka .bb-photo { object-position: 58% 70%; }
 /* magazine */
 .w-note { font-size: 1rem !important; max-width: 46%; line-height: 1.2; }
 .mg-dl { display: block; width: max-content; margin: .6rem auto 0; padding: .45rem 1rem; border-radius: 999px; background: #fff; color: #222; font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: .85rem; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
