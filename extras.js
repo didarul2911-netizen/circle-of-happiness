@@ -157,30 +157,24 @@
 
   /* ---------------- 2. billboard on the road ---------------- */
   function billboard() {
-    const bld = Array.from({ length: 14 }, (_, i) => {
-      const w = 40 + (i * 23) % 50, h = 90 + (i * 61) % 170, x = i * 62 - 20;
-      const win = Array.from({ length: Math.floor(h / 22) * 2 }, (_, k) => (k * 7 + i) % 3 ? "" : `<rect x="${x + 8 + (k % 2) * (w / 2 - 4)}" y="${400 - h + 10 + Math.floor(k / 2) * 22}" width="8" height="10" fill="#FFD98A" opacity=".8"/>`).join("");
-      return `<rect x="${x}" y="${400 - h}" width="${w}" height="${h}" fill="#1B2036"/>${win}`;
-    }).join("");
+    const slides = [
+      `<div class="led-s s1"><img class="stk" src="${img("m51-laugh")}" alt=""><p class="cap">সে হাসলো…</p></div>`,
+      `<div class="led-s s2"><p class="cap big">আর…</p><img class="stk" src="${img("d-peek")}" alt=""><span class="eyes">👀</span></div>`,
+      `<div class="led-s s3"><img class="stk a" src="${img("m52-best")}" alt=""><img class="stk b" src="${img("d-up")}" alt=""><p class="cap">পুরো রাস্তা থেমে দেখলো!</p></div>`,
+      `<div class="led-s s4"><p class="hbd">HAPPY<br>BIRTHDAY</p><p class="nm">${NAME}</p><img class="stk" src="${img(C.heroPhoto)}" alt=""><p class="dt">৬ ডিসেম্বর</p></div>`
+    ];
     stage.innerHTML = `
-      <div class="bb-scene bb-real">
-        <video class="bb-vid" muted loop autoplay playsinline preload="auto" src="assets/video/street.mp4?v=20261205d"></video>
-        <div class="bb-sky"></div>
-        <svg class="bb-city" viewBox="0 0 860 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}</svg>
-        <div class="bb-board">
-          <div class="bb-lamps"><i></i><i></i><i></i></div>
-          <div class="bb-face">
-            <img src="${img("b-pink-garden")}" alt="">
-            <div class="bb-txt"><p class="bb-wish">শুভ জন্মদিন</p><p class="bb-name">${NAME}</p><p class="bb-date">৬ ডিসেম্বর</p></div>
-          </div>
-          <div class="bb-poles"><i></i><i></i></div>
-        </div>
-        <div class="bb-road"><div class="bb-lane"></div></div>
-        <div class="bb-cars"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
-        <div class="bb-lights"><i></i><i></i></div>
+      <div class="bb-scene bb-dhaka">
+        <img class="bb-photo" src="assets/img/dhaka-road.jpg?v=20261205e" alt="ঢাকার রাস্তা">
+        <div class="bb-pole"></div>
+        <div class="led-board"><div class="led-screen">${slides.join("")}<div class="led-px"></div></div><div class="led-brand">৬.১২ LED</div></div>
+        <p class="xp-credit">ছবি: Salim Khandoker, Wikimedia Commons (CC0)</p>
       </div>`;
     sfx((x) => x.traffic());
-    later(() => { stage.classList.add("lit"); sfx((x) => x.buzz(1.2)); }, calm ? 0 : 900);
+    const ss = $$(".led-s", stage);
+    let k = 0;
+    later(() => { stage.classList.add("lit"); ss[0].classList.add("on"); sfx((x) => x.buzz(1)); }, calm ? 0 : 800);
+    later(function cycle() { ss[k].classList.remove("on"); k = (k + 1) % ss.length; ss[k].classList.add("on"); if (k === 3) sfx((x) => x.sparkle()); later(cycle, k === 3 ? 4200 : 2600); }, 3400);
   }
 
   /* ---------------- 3. cinema: curtains open, the screen fills ---------------- */
@@ -300,7 +294,7 @@
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
         <p class="tv2-sub" id="tvSub"></p>
-        <audio id="tvVo" preload="auto" src="assets/audio/news-vo.mp3?v=20261205d"></audio>
+        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205e"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
@@ -308,12 +302,8 @@
     const ims = $$(".tv2-sl", stage);
     let w = 0;
     later(function cycle() { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); later(cycle, 3200); }, 3200);
-    const vo = $("#tvVo"), sub = $("#tvSub");
-    vo.addEventListener("timeupdate", () => {
-      const cur = subs.filter(([t]) => vo.currentTime >= t).pop();
-      if (cur && sub.textContent !== cur[1]) { sub.textContent = cur[1]; sub.classList.add("show"); }
-    });
-    vo.addEventListener("ended", () => { later(() => sub.classList.remove("show"), 1200); $("#tv2Title").classList.add("again"); });
+    const vo = $("#tvVo");
+    vo.addEventListener("ended", () => $("#tv2Title").classList.add("again"));
     later(() => { $("#tv2Title").classList.add("out"); if (!(window.SFX && SFX.muted)) vo.play().catch(() => {}); }, calm ? 200 : 3400);
   }
 
@@ -327,15 +317,16 @@
     </svg>`;
   function stadium() {
     stage.innerHTML = `
-      <div class="st-scene st-real">
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205d"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205d"></video></div>
+      <div class="st-scene st-real st-arena">
+        <div class="st-roof">${"<i></i>".repeat(14)}</div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205e"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205e"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
         <div class="st-screen">
           <div class="st-in">
-            <div class="st-card on"><img src="${img("m52-best")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
+            <div class="st-card on st-split"><div class="st-panel"><span class="st-logo">৬.১২</span><span class="st-stripes"></span><b>BIRTHDAY<br>2026</b></div><img src="${img("m52-best")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
             <div class="st-card">${jersey}</div>
             <div class="st-card st-text"><p>শুভ জন্মদিন</p><p class="st-big">${NAME}</p><p class="st-dt">৬ ডিসেম্বর</p></div>
           </div>
@@ -367,7 +358,7 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205d" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205e" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>

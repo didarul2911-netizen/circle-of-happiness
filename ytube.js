@@ -52,7 +52,7 @@
         <div class="yt-next"><h4>পরবর্তী ভিডিও</h4>
           <button type="button" class="yt-item" data-v="1"><span class="yt-th"><img src="assets/video/meet51.jpg?v=20261202a" alt=""><span>০:৪৫</span></span>
             <span class="yt-it"><b>২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন</b><small>আমাদের ৫১তম দেখা</small></span></button>
-          <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205d" alt=""><span>০:৪২</span></span>
+          <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205e" alt=""><span>০:৪২</span></span>
             <span class="yt-it"><b>জন্মদিনের পোশাক</b><small>৩ ডিসেম্বর ২০২৬</small></span></button>
           <button type="button" class="yt-item" data-v="0"><span class="yt-th"><img src="assets/video/birthday-wish.jpg?v=20261129b" alt=""><span>১:০০</span></span>
             <span class="yt-it"><b>Happy Birthday ${C.callName} | আজ জন্মদিন তোমার</b><small>৬ ডিসেম্বর ২০২৬</small></span></button>
@@ -70,7 +70,7 @@
     <h2 class="torn torn-title rv">জন্মদিনে সামান্য উপহার</h2>
     <p class="b-hint rv">ছবিতে ক্লিক করুন</p>
     <div class="gf-grid">
-      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/gifts.jpg?v=20261205d" src="assets/video/gifts.mp4?v=20261205d"></video></figure>
+      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/gifts.jpg?v=20261205e" src="assets/video/gifts.mp4?v=20261205e"></video></figure>
       <button type="button" class="gf-ph rv" data-lb="gifts" data-k="0" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts1.jpg" alt="" loading="lazy"></button>
       <button type="button" class="gf-ph rv" data-lb="gifts" data-k="1" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts2.jpg" alt="" loading="lazy"></button>
     </div>`;
@@ -101,7 +101,7 @@
   const VIDS = [
     { src: "assets/video/birthday-wish.mp4?v=20261129b", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
     { src: "assets/video/meet51.mp4?v=20261202a", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "০:৪৫" },
-    { src: "assets/video/dress.mp4?v=20261205d", poster: "assets/video/dress.jpg?v=20261205d", title: "জন্মদিনের পোশাক", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" }
+    { src: "assets/video/dress.mp4?v=20261205e", poster: "assets/video/dress.jpg?v=20261205e", title: "জন্মদিনের পোশাক", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" }
   ];
   const items = sec.querySelectorAll(".yt-item");
   const mark = (k) => items.forEach((b) => { b.classList.toggle("on", +b.dataset.v === k); b.hidden = +b.dataset.v === k; });
