@@ -52,6 +52,8 @@
         <div class="yt-next"><h4>পরবর্তী ভিডিও</h4>
           <button type="button" class="yt-item" data-v="1"><span class="yt-th"><img src="assets/video/meet51.jpg?v=20261202a" alt=""><span>০:৪৫</span></span>
             <span class="yt-it"><b>২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন</b><small>আমাদের ৫১তম দেখা</small></span></button>
+          <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205b" alt=""><span>০:৪২</span></span>
+            <span class="yt-it"><b>জন্মদিনের পোশাক</b><small>৩ ডিসেম্বর ২০২৬</small></span></button>
           <button type="button" class="yt-item" data-v="0"><span class="yt-th"><img src="assets/video/birthday-wish.jpg?v=20261129b" alt=""><span>১:০০</span></span>
             <span class="yt-it"><b>Happy Birthday ${C.callName} | আজ জন্মদিন তোমার</b><small>৬ ডিসেম্বর ২০২৬</small></span></button>
         </div>
@@ -62,6 +64,18 @@
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
   sec.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
 
+  const gifts = document.createElement("section");
+  gifts.className = "b-sec b-gifts"; gifts.id = "bGifts"; gifts.setAttribute("aria-label", "উপহার");
+  gifts.innerHTML = `
+    <h2 class="torn torn-title rv">ভালোবাসার উপহার</h2>
+    <p class="b-hint rv">ছবিতে ক্লিক করুন</p>
+    <div class="gf-grid">
+      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/gifts.jpg?v=20261205b" src="assets/video/gifts.mp4?v=20261205b"></video></figure>
+      <button type="button" class="gf-ph rv" data-lb="gifts" data-k="0" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts1.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="gf-ph rv" data-lb="gifts" data-k="1" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts2.jpg" alt="" loading="lazy"></button>
+    </div>`;
+  end.parentNode.insertBefore(gifts, end);
+  if (window.LB_GROUPS) window.LB_GROUPS.gifts = ["m51-gifts1", "m51-gifts2"];
   const talk = document.createElement("section");
   talk.className = "b-sec b-talk"; talk.id = "bTalk"; talk.setAttribute("aria-label", "২ ডিসেম্বর");
   talk.innerHTML = `
@@ -74,6 +88,7 @@
     </figure>`;
   end.parentNode.insertBefore(talk, end);
   talk.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+  gifts.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
   const tv = $("#talkVideo"), tp = $("#talkPlay");
   tp.addEventListener("click", () => { tp.hidden = true; tv.controls = true; tv.play().catch(() => {}); });
   tv.addEventListener("play", () => { if (window.SFX) SFX.music.duck(true, 0); });
@@ -85,7 +100,8 @@
   big.addEventListener("click", play);
   const VIDS = [
     { src: "assets/video/birthday-wish.mp4?v=20261129b", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
-    { src: "assets/video/meet51.mp4?v=20261202a", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "০:৪৫" }
+    { src: "assets/video/meet51.mp4?v=20261202a", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "০:৪৫" },
+    { src: "assets/video/dress.mp4?v=20261205b", poster: "assets/video/dress.jpg?v=20261205b", title: "জন্মদিনের পোশাক", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" }
   ];
   const items = sec.querySelectorAll(".yt-item");
   const mark = (k) => items.forEach((b) => { b.classList.toggle("on", +b.dataset.v === k); b.hidden = +b.dataset.v === k; });

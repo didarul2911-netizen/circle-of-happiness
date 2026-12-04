@@ -226,6 +226,9 @@
       `<div class="mg-moments"><p class="m-h">OUR MOMENTS</p><p class="m-s">· our memories ·</p>
         <div class="m-heart"><img src="${img("m38-swing")}" alt=""></div>
         <div class="m-col"><img src="${img("m15-pensive")}" alt=""><img src="${img("m40-smile")}" alt=""><img src="${img("m24-smile")}" alt=""></div></div>`,
+      `<div class="mg-d2 mg-dress"><p class="d2-h">জন্মদিনের সাজ</p><p class="d2-s">লাল জামা, গোলাপি ওড়না</p>
+        <div class="d2-ph"><img class="a" src="${img("d-window")}" alt=""><img class="b" src="${img("d-back")}" alt=""><img class="c" src="${img("d-peek")}" alt=""></div>
+        <span class="mg-stk s3">♥</span></div>`,
       `<div class="mg-d2"><p class="d2-h">২ ডিসেম্বর</p><p class="d2-s">জন্মদিনের আগের জন্মদিন</p>
         <div class="d2-ph"><img class="a" src="${img("m51-smile")}" alt=""><img class="b" src="${img("m51-laugh")}" alt=""><img class="c" src="${img("m51-sit2")}" alt=""></div>
         <span class="mg-stk s3">♥</span></div>`,
@@ -282,7 +285,7 @@
       "দিনটা উপলক্ষে শহরজুড়ে বইছে খুশির হাওয়া।",
       `আমাদের পক্ষ থেকে জানাই, শুভ জন্মদিন, ${NAME}।`
     ];
-    const pics = [C.heroPhoto, "m51-smile", "m40-smile", "m51-laugh", "b-kashful-smile", "blue-jhumka"];
+    const pics = [C.heroPhoto, "d-dupatta", "m52-smile", "m51-smile", "d-neck", "m51-laugh", "b-kashful-smile"];
     const tick = ["আজ " + NAME + "র জন্মদিন", "শহরজুড়ে উৎসবের আমেজ", "সারাদিন রোদ ঝলমলে, মন ভালো থাকার সম্ভাবনা শতভাগ", "সন্ধ্যায় কেক কাটা হবে"].join("  ●  ");
     stage.innerHTML = `
       <div class="tv-scene">
@@ -291,7 +294,7 @@
         <div class="tv-live"><i></i>সরাসরি</div>
         <div class="tv-wall">${pics.map((p, k) => `<img class="${k ? "" : "on"}" src="${img(p)}" alt="">`).join("")}<span class="tv-wall-tag">৬ ডিসেম্বর</span></div>
         ${anchorSvg}
-        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261205a"></video>
+        <video class="tv-real" id="tvReal" playsinline preload="auto" src="assets/video/news.mp4?v=20261205b"></video>
         <button type="button" class="tv-play" id="tvPlay" hidden aria-label="খবরটা চালান">▶</button>
         <div class="tv-desk"><span>সংবাদ ৬১২</span></div>
         <p class="tv-sub" id="tvSub"></p>
@@ -349,7 +352,7 @@
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
         <div class="st-screen">
           <div class="st-in">
-            <div class="st-card on"><img src="${img("m51-laugh")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
+            <div class="st-card on"><img src="${img("m52-smile")}" alt=""><p class="st-cap">শুভ জন্মদিন</p></div>
             <div class="st-card">${jersey}</div>
             <div class="st-card st-text"><p>শুভ জন্মদিন</p><p class="st-big">${NAME}</p><p class="st-dt">৬ ডিসেম্বর</p></div>
           </div>
@@ -486,7 +489,7 @@
       ["বার্তা", "#22C55E", "✉", "শুভ জন্মদিন! শুভ জন্মদিন! শুভ জন্মদিন!"]
     ];
     stage.innerHTML = `
-      <div class="nt-phone" style="--bg:url(${img("m51-sit2")})">
+      <div class="nt-phone" style="--bg:url(${img("d-dupatta")})">
         <div class="nt-status"><span>১২:০০</span></div>
         <p class="nt-lock">🔒</p>
         <p class="nt-date">রবিবার, ৬ ডিসেম্বর</p>
