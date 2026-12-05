@@ -27,7 +27,7 @@
       <div class="yt-top"><span class="yt-logo"><i></i>ভিডিও</span><span class="yt-search">আজ জন্মদিন তোমার</span></div>
       <div class="yt-player" id="ytPlayer">
         <video id="ytVideo" preload="metadata" playsinline poster="assets/video/birthday-wish.jpg?v=20261129b">
-          <source src="assets/video/birthday-wish.mp4?v=20261129b" type="video/mp4">
+          <source src="assets/video/birthday-wish.mp4?v=20261205cal" type="video/mp4">
         </video>
         <button type="button" class="yt-big" id="ytBig" aria-label="ভিডিওটা চালান"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6c1.4-5.2 1.4-16.3 1.4-16.3s0-11.1-1.4-16.3z" fill="#FF0033"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></button>
         <span class="yt-dur" id="ytDur">১:০০</span>
@@ -110,7 +110,7 @@
   const play = () => { v.controls = true; big.hidden = true; $("#ytDur").hidden = true; v.play().catch(() => {}); };
   big.addEventListener("click", play);
   const VIDS = [
-    { src: "assets/video/birthday-wish.mp4?v=20261129b", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
+    { src: "assets/video/birthday-wish.mp4?v=20261205cal", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
     { src: "assets/video/meet51.mp4?v=20261202a", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "০:৪৫" },
     { src: "assets/video/dress.mp4?v=20261205k", poster: "assets/video/dress.jpg?v=20261205k", title: "Birthday Dress", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" },
     { src: "assets/video/meet53.mp4?v=20261205k", poster: "assets/video/meet53.jpg?v=20261205k", title: "জন্মদিনের কেক কাটা", meta: "৫ ডিসেম্বর ২০২৬", dur: "০:৪৭" }
