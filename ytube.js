@@ -50,7 +50,7 @@
           <p class="yt-cred">প্রকৃতির ছবি, Wikimedia Commons থেকে: ${CREDITS.map(([a, l, u]) => `<a href="${u}" target="_blank" rel="noopener">${a}</a> (${l})`).join(", ")}</p>
         </details>
         <div class="yt-next"><h4>পরবর্তী ভিডিও</h4>
-          <button type="button" class="yt-item" data-v="1"><span class="yt-th"><img src="assets/video/meet51.jpg?v=20261202a" alt=""><span>১:১৭</span></span>
+          <button type="button" class="yt-item" data-v="1"><span class="yt-th"><img src="assets/video/meet51.jpg?v=20261202a" alt=""><span>২:৩৭</span></span>
             <span class="yt-it"><b>২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন</b><small>আমাদের ৫১তম দেখা</small></span></button>
           <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205k" alt=""><span>০:৪২</span></span>
             <span class="yt-it"><b>Birthday Dress</b><small>৩ ডিসেম্বর ২০২৬</small></span></button>
@@ -111,7 +111,7 @@
   big.addEventListener("click", play);
   const VIDS = [
     { src: "assets/video/birthday-wish.mp4?v=20261205cal", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
-    { src: "assets/video/meet51.mp4?v=20261205hl", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "১:১৭" },
+    { src: "assets/video/meet51.mp4?v=20261205hl2", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "২:৩৭" },
     { src: "assets/video/dress.mp4?v=20261205k", poster: "assets/video/dress.jpg?v=20261205k", title: "Birthday Dress", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" },
     { src: "assets/video/meet53.mp4?v=20261205k", poster: "assets/video/meet53.jpg?v=20261205k", title: "জন্মদিনের কেক কাটা", meta: "৫ ডিসেম্বর ২০২৬", dur: "০:৪৭" }
   ];
