@@ -236,7 +236,7 @@
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
       <div class="mg-nav"><button type="button" id="mgPrev" aria-label="আগের পাতা">‹</button><span id="mgNo"></span><button type="button" id="mgNext" aria-label="পরের পাতা">›</button></div>
-      <a class="mg-dl" href="assets/magazine.pdf?v=20261205l" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
+      <a class="mg-dl" href="assets/magazine.pdf?v=20261206a" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
       <p class="mg-hint">পাতা উল্টাতে ক্লিক বা সোয়াইপ করুন</p>`;
     const pgs = $$(".mg-pg", stage);
     let at = 0;
@@ -297,6 +297,10 @@
         </div>
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
+        <div class="tv2-ctl">
+          <button type="button" class="tv2-btn" id="tvPlay" aria-pressed="false">⏸ বিরতি</button>
+          <a class="tv2-btn" href="assets/video/tv-news.mp4?v=20261206a" download="Birthday-News.mp4">⬇ ডাউনলোড</a>
+        </div>
         <p class="tv2-sub" id="tvSub"></p>
         <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205vo2"></audio>
       </div>`;
@@ -304,11 +308,20 @@
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
     later(() => stage.classList.add("breaking"), calm ? 0 : 1300);
     const ims = $$(".tv2-sl", stage);
-    let w = 0;
-    later(function cycle() { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); later(cycle, 3200); }, 3200);
-    const vo = $("#tvVo");
-    vo.addEventListener("ended", () => $("#tv2Title").classList.add("again"));
-    later(() => { $("#tv2Title").classList.add("out"); if (!(window.SFX && SFX.muted)) vo.play().catch(() => {}); }, calm ? 200 : 3400);
+    let w = 0, paused = false, started = false;
+    later(function cycle() { if (!paused) { ims[w].classList.remove("on"); w = (w + 1) % ims.length; ims[w].classList.add("on"); } later(cycle, 3200); }, 3200);
+    const vo = $("#tvVo"), btn = $("#tvPlay");
+    const label = () => { btn.textContent = vo.ended ? "↺ আবার শুনুন" : paused ? "▶ চালু করুন" : "⏸ বিরতি"; btn.setAttribute("aria-pressed", String(paused)); };
+    vo.addEventListener("ended", () => { $("#tv2Title").classList.add("again"); label(); });
+    later(() => { $("#tv2Title").classList.add("out"); started = true; if (!paused && !(window.SFX && SFX.muted)) vo.play().catch(() => {}); }, calm ? 200 : 3400);
+    btn.addEventListener("click", () => {
+      if (vo.ended) { vo.currentTime = 0; paused = false; $("#tv2Title").classList.remove("again"); vo.play().catch(() => {}); }
+      else {
+        paused = !paused;
+        if (paused) vo.pause(); else if (started) vo.play().catch(() => {});
+      }
+      stage.classList.toggle("tv-paused", paused); label();
+    });
   }
 
   /* ---------------- 6. stadium big screen ---------------- */
@@ -323,8 +336,8 @@
     stage.innerHTML = `
       <div class="st-scene st-real st-arena">
         <div class="st-roof">${"<i></i>".repeat(14)}</div>
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205l"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205l"></video></div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261206a"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261206a"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
@@ -362,7 +375,7 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205l" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261206a" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>

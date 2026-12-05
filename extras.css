@@ -728,3 +728,10 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 .pad-body p.sign { white-space: pre-line; }
 
 .mg-end img { object-position: 50% 18%; }
+
+/* TV: pause / resume and download */
+.tv2-ctl { position: relative; z-index: 2; display: flex; gap: .6rem; margin-top: .9rem; }
+.tv2-btn { display: inline-flex; align-items: center; gap: .3rem; padding: .45rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 2rem; background: rgba(0,0,0,.55); color: #fff; font: 700 .9rem "Noto Sans Bengali", sans-serif; text-decoration: none; cursor: pointer; }
+.tv2-btn:hover, .tv2-btn:focus-visible { background: #C4161C; border-color: #C4161C; }
+.xp-tv.tv-paused .tv2-tick p, .xp-tv.tv-paused .tv2-live i { animation-play-state: paused; }
+.xp-tv.tv-paused .tv2-sl.on { transition: none; }
