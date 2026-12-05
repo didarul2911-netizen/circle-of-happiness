@@ -722,3 +722,7 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 @media (prefers-reduced-motion: reduce) { #flower .orb-ring, #flower .orb-up, #flower .orb-core, #flower .orb-glow { animation: none; } }
 .gf-grid .gf-ph:last-child { grid-column: 1 / 3; }
 .gf-grid .gf-ph:last-child img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
+
+/* ===== 5 Dec night 2 ===== */
+.mg-dress .d2-h { top: 2.5%; font-size: clamp(1.5rem, 7.6vw, 2.1rem); line-height: 1.5; padding-top: .15em; }
+.pad-body p.sign { white-space: pre-line; }

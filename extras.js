@@ -217,13 +217,13 @@
         <p class="mg-line l1">The<br><b>Birthday</b><br>Edition</p><p class="mg-line l2">৬.১২</p>
         <p class="mg-name">MOBASHSHERA</p></div>`,
       `<div class="mg-who"><p class="mg-h">Who's that<br><i>girl?</i></p><img class="w-main" src="${img("glasses-chin")}" alt="">
-        <figure class="w-s1"><img src="${img("b-snap-pink")}" alt=""></figure><figure class="w-s2"><img src="${img("m53-selfie")}" alt=""></figure>
+        <figure class="w-s1"><img src="${img("m15-indulge")}" alt=""></figure><figure class="w-s2"><img src="${img("blue-jhumka")}" alt=""></figure>
         <span class="mg-stk s1">♥</span><span class="mg-stk s2">✦</span><p class="w-note">My Favourite Notification</p></div>`,
       `<div class="mg-play" style="--bg:url(${img("m38-swing")})"><div class="p-art"><img src="${img("m38-swing")}" alt=""></div>
         <p class="p-now">NOW PLAYING</p><p class="p-song">Aaram Aata Hai Deedar Se Tere</p><p class="p-by">My Circle of Happiness</p>
         <div class="p-bar"><i></i></div><div class="p-ctl"><span>⏮</span><b>⏸</b><span>⏭</span></div></div>`,
       `<div class="mg-moments"><p class="m-h">OUR MOMENTS</p><p class="m-s">· our memories ·</p>
-        <div class="m-mosaic m-many">${["m52-best", "d-up", "m51-laugh", "b-kashful-smile", "m24-smile", "m40-smile", "m15-pensive", "m53-v", "blue-jhumka"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
+        <div class="m-mosaic m-many">${["m52-best", "d-up", "m51-laugh", "b-kashful-smile", "m24-smile", "m40-smile", "m15-pensive", "m53-v", "m24-window"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
       `<div class="mg-grid"><p class="g-h">সাদা শাড়ি, কাশফুল</p>
         <div class="g-ph">${["b-kashful-smile", "b-deck-smile", "b-door", "m38-kash2", "m38-side", "m38-garden"].map((p, k) => `<img src="${img(p)}" alt="" style="--r:${[-4, 3, -2, 4, -3, 2][k]}deg">`).join("")}</div>
         <span class="mg-stk s3">♥</span><span class="mg-stk s4">♥</span></div>`,
@@ -236,7 +236,7 @@
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
       <div class="mg-nav"><button type="button" id="mgPrev" aria-label="আগের পাতা">‹</button><span id="mgNo"></span><button type="button" id="mgNext" aria-label="পরের পাতা">›</button></div>
-      <a class="mg-dl" href="assets/magazine.pdf?v=20261205j" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
+      <a class="mg-dl" href="assets/magazine.pdf?v=20261205k" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
       <p class="mg-hint">পাতা উল্টাতে ক্লিক বা সোয়াইপ করুন</p>`;
     const pgs = $$(".mg-pg", stage);
     let at = 0;
@@ -298,7 +298,7 @@
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
         <p class="tv2-sub" id="tvSub"></p>
-        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205j"></audio>
+        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205k"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
@@ -323,8 +323,8 @@
     stage.innerHTML = `
       <div class="st-scene st-real st-arena">
         <div class="st-roof">${"<i></i>".repeat(14)}</div>
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205j"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205j"></video></div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205k"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205k"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
@@ -362,7 +362,7 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205j" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205k" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>

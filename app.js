@@ -77,7 +77,7 @@
     if (left === posterDay) return;
     posterDay = left;
     $("#posterBtnDay").textContent = bn(dhakaNow.getUTCDate());
-    posterImg.src = `assets/posters/d${left}.jpg?v=20261205j`;
+    posterImg.src = `assets/posters/d${left}.jpg?v=20261205k`;
     posterImg.alt = `আর ${bn(left)} দিনের পোস্টার`;
   }
   function closePoster() { posterView.hidden = true; posterBtn.focus({ preventScroll: true }); }
@@ -89,7 +89,7 @@
   /* ---------- Appointment letter (until the gift opens) ---------- */
   function openLetter() {
     const li = $("#letterImg");
-    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205j";
+    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205k";
     letterView.hidden = false; letterView.scrollTop = 0; $("#letterClose").focus();
   }
   function closeLetter() { letterView.hidden = true; letterBtn.focus({ preventScroll: true }); }
@@ -241,7 +241,7 @@
     }, calm ? 100 : 1500);
   });
   function writeLetter() {
-    const texts = [...C.letter, C.signature];
+    const texts = [...C.letter, C.letterSign || C.signature];
     padBody.innerHTML = texts.map((t, i) => {
       const cls = i === 0 ? "salute" : i === texts.length - 1 ? "sign" : "";
       return `<p class="${cls}">${t.split(/(\s+)/).map((w) => /^\s+$/.test(w) ? w : `<span class="wd">${esc(w)}</span>`).join("")}</p>`;
