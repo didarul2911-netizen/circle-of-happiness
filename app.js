@@ -405,7 +405,7 @@
       `<button type="button" class="${p.startsWith("l-") ? "note" : "arch"}" data-lb="${group}" data-k="${k}" aria-label="ছবি বড় করে দেখুন"><img loading="lazy" src="${img(p)}" alt=""></button>`).join("")}</div>`;
   }
   const videoTag = (m, extra = "") => m.video
-    ? `<video ${extra} playsinline preload="none" poster="assets/video/${m.poster || m.video + "-poster"}.jpg" src="assets/video/${m.video}.mp4?v=20261205hl2"></video>` : "";
+    ? `<video ${extra} playsinline preload="none" poster="assets/video/${m.poster || m.video + "-poster"}.jpg" src="assets/video/${m.video}.mp4?v=20261205hl3"></video>` : "";
 
   // group meets by month, starting from the porichoy month
   const byMonth = new Map();
