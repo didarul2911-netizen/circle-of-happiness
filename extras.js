@@ -231,12 +231,12 @@
         <div class="dr-grid">${["d-smile", "d-window", "d-back", "d-peek", "d-laugh"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
       `<div class="mg-d2 mg-cele"><p class="d2-h">জন্মদিন পূর্ববর্তী উদযাপন</p>
         <div class="ce-grid">${[["m51-smile", "২ ডিসেম্বর"], ["m51-laugh", ""], ["m52-best", "৩ ডিসেম্বর"], ["m52-churi", ""], ["m53-cake", "৫ ডিসেম্বর"], ["m53-mocha", ""]].map(([p, t]) => `<figure><img src="${img(p)}" alt="">${t ? `<figcaption>${t}</figcaption>` : ""}</figure>`).join("")}</div></div>`,
-      `<div class="mg-end"><p class="e-h">Happy<br>Birthday</p><img src="${img("d-up")}" alt=""><p class="e-w">শুভ জন্মদিন, ${NAME}</p><p class="e-s">${C.signature}</p></div>`
+      `<div class="mg-end"><p class="e-h">Happy<br>Birthday</p><img src="${img("hero-pink-wall")}" alt=""><p class="e-w">শুভ জন্মদিন, ${NAME}</p></div>`
     ];
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
       <div class="mg-nav"><button type="button" id="mgPrev" aria-label="আগের পাতা">‹</button><span id="mgNo"></span><button type="button" id="mgNext" aria-label="পরের পাতা">›</button></div>
-      <a class="mg-dl" href="assets/magazine.pdf?v=20261205k" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
+      <a class="mg-dl" href="assets/magazine.pdf?v=20261205l" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
       <p class="mg-hint">পাতা উল্টাতে ক্লিক বা সোয়াইপ করুন</p>`;
     const pgs = $$(".mg-pg", stage);
     let at = 0;
@@ -323,8 +323,8 @@
     stage.innerHTML = `
       <div class="st-scene st-real st-arena">
         <div class="st-roof">${"<i></i>".repeat(14)}</div>
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205k"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205k"></video></div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205l"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205l"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
@@ -362,7 +362,7 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205k" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205l" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>

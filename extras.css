@@ -726,3 +726,5 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 /* ===== 5 Dec night 2 ===== */
 .mg-dress .d2-h { top: 2.5%; font-size: clamp(1.5rem, 7.6vw, 2.1rem); line-height: 1.5; padding-top: .15em; }
 .pad-body p.sign { white-space: pre-line; }
+
+.mg-end img { object-position: 50% 18%; }
