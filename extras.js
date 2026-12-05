@@ -298,7 +298,7 @@
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
         <p class="tv2-sub" id="tvSub"></p>
-        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205k"></audio>
+        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205vo2"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
