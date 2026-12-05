@@ -34,7 +34,7 @@
       <div class="np-sub"><span>২১ অগ্রহায়ণ ১৪৩৩</span><span>বিশেষ সংখ্যা</span><span>মূল্য: একটা হাসি</span></div>
       <div class="np-rule"></div>
       <h3 class="np-head">${HEAD}</h3>
-      <figure class="np-photo"><img src="${img(C.heroPhoto)}" alt="" loading="lazy"></figure>
+      <figure class="np-photo"><img src="${img("d-smile")}" alt="" loading="lazy"></figure>
       <div class="np-grid">${stories.map((s) => `
         <button type="button" class="np-hl" data-xp="${s.xp}">
           <img src="${img(s.pic)}" alt="" loading="lazy">
@@ -216,29 +216,27 @@
       `<div class="mg-cover"><img src="${img(C.heroPhoto)}" alt=""><p class="mg-mast">BIRTHDAY</p><p class="mg-issue">MAGAZINE · DECEMBER 2026</p>
         <p class="mg-line l1">The<br><b>Birthday</b><br>Edition</p><p class="mg-line l2">৬.১২</p>
         <p class="mg-name">MOBASHSHERA</p></div>`,
-      `<div class="mg-who"><p class="mg-h">Who's that<br><i>girl?</i></p><img class="w-main" src="${img("d-neck")}" alt="">
-        <figure class="w-s1"><img src="${img("m52-best")}" alt=""></figure><figure class="w-s2"><img src="${img("d-up")}" alt=""></figure>
+      `<div class="mg-who"><p class="mg-h">Who's that<br><i>girl?</i></p><img class="w-main" src="${img("glasses-chin")}" alt="">
+        <figure class="w-s1"><img src="${img("b-snap-pink")}" alt=""></figure><figure class="w-s2"><img src="${img("m53-selfie")}" alt=""></figure>
         <span class="mg-stk s1">♥</span><span class="mg-stk s2">✦</span><p class="w-note">My Favourite Notification</p></div>`,
-      `<div class="mg-play" style="--bg:url(${img("blue-jhumka")})"><div class="p-art"><img src="${img("blue-jhumka")}" alt=""></div>
+      `<div class="mg-play" style="--bg:url(${img("m38-swing")})"><div class="p-art"><img src="${img("m38-swing")}" alt=""></div>
         <p class="p-now">NOW PLAYING</p><p class="p-song">Aaram Aata Hai Deedar Se Tere</p><p class="p-by">My Circle of Happiness</p>
         <div class="p-bar"><i></i></div><div class="p-ctl"><span>⏮</span><b>⏸</b><span>⏭</span></div></div>`,
       `<div class="mg-moments"><p class="m-h">OUR MOMENTS</p><p class="m-s">· our memories ·</p>
-        <div class="m-mosaic">${["m52-best", "m38-swing", "d-up", "m51-laugh", "b-kashful-smile"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
-      `<div class="mg-d2 mg-dress"><p class="d2-h">জন্মদিনের সাজ</p>
-        <div class="d2-ph"><img class="a" src="${img("d-window")}" alt=""><img class="b" src="${img("d-back")}" alt=""><img class="c" src="${img("d-peek")}" alt=""></div>
-        <span class="mg-stk s3">♥</span></div>`,
-      `<div class="mg-d2"><p class="d2-h">২ ডিসেম্বর</p><p class="d2-s">জন্মদিনের আগের জন্মদিন</p>
-        <div class="d2-ph"><img class="a" src="${img("m51-smile")}" alt=""><img class="b" src="${img("m51-laugh")}" alt=""><img class="c" src="${img("m51-sit2")}" alt=""></div>
-        <span class="mg-stk s3">♥</span></div>`,
+        <div class="m-mosaic m-many">${["m52-best", "d-up", "m51-laugh", "b-kashful-smile", "m24-smile", "m40-smile", "m15-pensive", "m53-v", "blue-jhumka"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
       `<div class="mg-grid"><p class="g-h">সাদা শাড়ি, কাশফুল</p>
         <div class="g-ph">${["b-kashful-smile", "b-deck-smile", "b-door", "m38-kash2", "m38-side", "m38-garden"].map((p, k) => `<img src="${img(p)}" alt="" style="--r:${[-4, 3, -2, 4, -3, 2][k]}deg">`).join("")}</div>
         <span class="mg-stk s3">♥</span><span class="mg-stk s4">♥</span></div>`,
+      `<div class="mg-d2 mg-dress"><p class="d2-h">জন্মদিনের ড্রেস</p>
+        <div class="dr-grid">${["d-smile", "d-window", "d-back", "d-peek", "d-laugh"].map((p) => `<img src="${img(p)}" alt="">`).join("")}</div></div>`,
+      `<div class="mg-d2 mg-cele"><p class="d2-h">জন্মদিন পূর্ববর্তী উদযাপন</p>
+        <div class="ce-grid">${[["m51-smile", "২ ডিসেম্বর"], ["m51-laugh", ""], ["m52-best", "৩ ডিসেম্বর"], ["m52-churi", ""], ["m53-cake", "৫ ডিসেম্বর"], ["m53-mocha", ""]].map(([p, t]) => `<figure><img src="${img(p)}" alt="">${t ? `<figcaption>${t}</figcaption>` : ""}</figure>`).join("")}</div></div>`,
       `<div class="mg-end"><p class="e-h">Happy<br>Birthday</p><img src="${img("d-up")}" alt=""><p class="e-w">শুভ জন্মদিন, ${NAME}</p><p class="e-s">${C.signature}</p></div>`
     ];
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
       <div class="mg-nav"><button type="button" id="mgPrev" aria-label="আগের পাতা">‹</button><span id="mgNo"></span><button type="button" id="mgNext" aria-label="পরের পাতা">›</button></div>
-      <a class="mg-dl" href="assets/magazine.pdf?v=20261205h" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
+      <a class="mg-dl" href="assets/magazine.pdf?v=20261205i" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
       <p class="mg-hint">পাতা উল্টাতে ক্লিক বা সোয়াইপ করুন</p>`;
     const pgs = $$(".mg-pg", stage);
     let at = 0;
@@ -300,7 +298,7 @@
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
         <p class="tv2-sub" id="tvSub"></p>
-        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205h"></audio>
+        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205i"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
@@ -325,8 +323,8 @@
     stage.innerHTML = `
       <div class="st-scene st-real st-arena">
         <div class="st-roof">${"<i></i>".repeat(14)}</div>
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205h"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205h"></video></div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205i"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205i"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
@@ -364,13 +362,12 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205h" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205i" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190" fill="none" stroke="#7FA7FF" stroke-width="1.5" opacity=".6"/>
         </svg>
-        <p class="fw-hint">আকাশে ক্লিক করুন</p>
       </div>`;
     const cv = $("#fwCv"), g = cv.getContext("2d");
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -416,7 +413,7 @@
         parts.push({ x: r.x, y: r.y, tx: r.x + px, ty: r.y + py, form: 0, life: 1, decay: 0, hold: 200, hue: r.hue, size: 1.7 });
       });
     }
-    const show = [["শুভ জন্মদিন", 330], [NAME, 45], ["heart", 345]];
+    const show = [["শুভ জন্মদিন", 330], [NAME, 45]];
     let si = 0;
     function bigShow() {
       const [shape, hue] = show[si % show.length]; si++;
@@ -427,7 +424,6 @@
       launch(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.3));
       later(randomShot, 650 + Math.random() * 900);
     }
-    cv.addEventListener("click", (e) => { const b = cv.getBoundingClientRect(); const y = e.clientY - b.top; launch(e.clientX - b.left, Math.min(y, WL - 80)); });
     function frame() {
       if (!cv.isConnected) return;
       g.globalCompositeOperation = "destination-out";

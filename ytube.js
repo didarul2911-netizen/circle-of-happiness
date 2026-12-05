@@ -52,8 +52,12 @@
         <div class="yt-next"><h4>পরবর্তী ভিডিও</h4>
           <button type="button" class="yt-item" data-v="1"><span class="yt-th"><img src="assets/video/meet51.jpg?v=20261202a" alt=""><span>০:৪৫</span></span>
             <span class="yt-it"><b>২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন</b><small>আমাদের ৫১তম দেখা</small></span></button>
-          <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205h" alt=""><span>০:৪২</span></span>
+          <button type="button" class="yt-item" data-v="2"><span class="yt-th"><img src="assets/video/dress.jpg?v=20261205i" alt=""><span>০:৪২</span></span>
             <span class="yt-it"><b>Birthday Dress</b><small>৩ ডিসেম্বর ২০২৬</small></span></button>
+          <button type="button" class="yt-item" data-v="3"><span class="yt-th"><img src="assets/video/meet53.jpg?v=20261205i" alt=""><span>০:৪৭</span></span>
+            <span class="yt-it"><b>জন্মদিনের কেক কাটা</b><small>৫ ডিসেম্বর ২০২৬</small></span></button>
+          <button type="button" class="yt-item" data-v="4"><span class="yt-th"><img src="assets/video/rickshaw.jpg?v=20261205i" alt=""><span>০:৩২</span></span>
+            <span class="yt-it"><b>রিকশায় সন্ধ্যা</b><small>৫ ডিসেম্বর ২০২৬</small></span></button>
           <button type="button" class="yt-item" data-v="0"><span class="yt-th"><img src="assets/video/birthday-wish.jpg?v=20261129b" alt=""><span>১:০০</span></span>
             <span class="yt-it"><b>Happy Birthday ${C.callName} | আজ জন্মদিন তোমার</b><small>৬ ডিসেম্বর ২০২৬</small></span></button>
         </div>
@@ -70,13 +74,15 @@
     <h2 class="torn torn-title rv">জন্মদিনে সামান্য উপহার</h2>
     <p class="b-hint rv">ছবিতে ক্লিক করুন</p>
     <div class="gf-grid">
-      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/gifts.jpg?v=20261205h" src="assets/video/gifts.mp4?v=20261205h"></video></figure>
-      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/ring.jpg?v=20261205h" src="assets/video/ring.mp4?v=20261205h"></video></figure>
+      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/gifts.jpg?v=20261205i" src="assets/video/gifts.mp4?v=20261205i"></video></figure>
+      <figure class="gf-vid rv"><span class="tape"></span><video muted loop autoplay playsinline preload="metadata" poster="assets/video/ring.jpg?v=20261205i" src="assets/video/ring.mp4?v=20261205i"></video></figure>
       <button type="button" class="gf-ph rv" data-lb="gifts" data-k="0" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts1.jpg" alt="" loading="lazy"></button>
       <button type="button" class="gf-ph rv" data-lb="gifts" data-k="1" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m51-gifts2.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="gf-ph rv" data-lb="gifts" data-k="2" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m53-gifts.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="gf-ph rv" data-lb="gifts" data-k="3" aria-label="ছবি বড় করে দেখুন"><span class="tape"></span><img src="assets/img/m53-cakebox.jpg" alt="" loading="lazy"></button>
     </div>`;
   end.parentNode.insertBefore(gifts, end);
-  if (window.LB_GROUPS) window.LB_GROUPS.gifts = ["m51-gifts1", "m51-gifts2"];
+  if (window.LB_GROUPS) window.LB_GROUPS.gifts = ["m51-gifts1", "m51-gifts2", "m53-gifts", "m53-cakebox"];
   const talk = document.createElement("section");
   talk.className = "b-sec b-talk"; talk.id = "bTalk"; talk.setAttribute("aria-label", "২ ডিসেম্বর");
   talk.innerHTML = `
@@ -84,11 +90,11 @@
     <p class="b-hint rv">প্লে করতে ক্লিক করুন</p>
     <div class="talk-row">
       <figure class="talk-card rv"><span class="tape"></span>
-        <video playsinline preload="metadata" poster="assets/video/m51-wish.jpg?v=20261205h" src="assets/video/m51-wish.mp4?v=20261205h"></video>
+        <video playsinline preload="metadata" poster="assets/video/m51-wish.jpg?v=20261205i" src="assets/video/m51-wish.mp4?v=20261205i"></video>
         <button type="button" class="talk-play" aria-label="ভিডিওটা চালান">▶</button>
       </figure>
       <figure class="talk-card rv"><span class="tape"></span>
-        <video playsinline preload="metadata" poster="assets/video/m52-wish.jpg?v=20261205h" src="assets/video/m52-wish.mp4?v=20261205h"></video>
+        <video playsinline preload="metadata" poster="assets/video/m52-wish.jpg?v=20261205i" src="assets/video/m52-wish.mp4?v=20261205i"></video>
         <button type="button" class="talk-play" aria-label="ভিডিওটা চালান">▶</button>
       </figure>
     </div>`;
@@ -109,7 +115,9 @@
   const VIDS = [
     { src: "assets/video/birthday-wish.mp4?v=20261129b", poster: "assets/video/birthday-wish.jpg?v=20261129b", title: `Happy Birthday ${C.callName} | আজ জন্মদিন তোমার`, meta: "৬ ডিসেম্বর ২০২৬ · শুধু একজনের জন্য", dur: "১:০০" },
     { src: "assets/video/meet51.mp4?v=20261202a", poster: "assets/video/meet51.jpg?v=20261202a", title: "২ ডিসেম্বর · জন্মদিনের আগের জন্মদিন", meta: "আমাদের ৫১তম দেখা · ২ ডিসেম্বর ২০২৬", dur: "০:৪৫" },
-    { src: "assets/video/dress.mp4?v=20261205h", poster: "assets/video/dress.jpg?v=20261205h", title: "Birthday Dress", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" }
+    { src: "assets/video/dress.mp4?v=20261205i", poster: "assets/video/dress.jpg?v=20261205i", title: "Birthday Dress", meta: "৩ ডিসেম্বর ২০২৬", dur: "০:৪২" },
+    { src: "assets/video/meet53.mp4?v=20261205i", poster: "assets/video/meet53.jpg?v=20261205i", title: "জন্মদিনের কেক কাটা", meta: "৫ ডিসেম্বর ২০২৬", dur: "০:৪৭" },
+    { src: "assets/video/rickshaw.mp4?v=20261205i", poster: "assets/video/rickshaw.jpg?v=20261205i", title: "রিকশায় সন্ধ্যা", meta: "৫ ডিসেম্বর ২০২৬", dur: "০:৩২" }
   ];
   const items = sec.querySelectorAll(".yt-item");
   const mark = (k) => items.forEach((b) => { b.classList.toggle("on", +b.dataset.v === k); b.hidden = +b.dataset.v === k; });

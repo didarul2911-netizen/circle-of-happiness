@@ -7,8 +7,8 @@ window.CONTENT = {
   firstMeet: "2026-04-16",
   meetLink: "https://meet.google.com/itj-xozp-tax",
 
-  heroPhoto: "d-smile",
-  lockPhoto: "d-dupatta",
+  heroPhoto: "d-cover",
+  lockPhoto: "d-cover",
 
   // শেষের চিঠি। এটা শুধু একটা খসড়া — নিজের কথা দিয়ে বদলে দিও।
   letter: [
@@ -27,6 +27,8 @@ window.CONTENT = {
 
   // চিঠির আগে: টোকা দিলে একটা একটা করে সরে যাবে (cap খালি রাখলে কোনো লেখা দেখাবে না)
   stack: [
+    { img: "m53-v", cap: "" },
+    { img: "m53-selfie", cap: "" },
     { img: "d-neck", cap: "" },
     { img: "d-up", cap: "" },
     { img: "d-back", cap: "" },

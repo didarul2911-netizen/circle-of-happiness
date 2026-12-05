@@ -932,5 +932,39 @@ window.MEETS = [
     "video": "meet52",
     "poster": "meet52",
     "best": false
+  },
+  {
+    "n": 53,
+    "date": "2026-12-05",
+    "items": [
+      "Birthday er aager din meet",
+      "Final Birthday Celebration",
+      "Hotel Intercontinental theke Birthday cake (Oreo Cheese slice cake)",
+      "Crimson cup er mocha (Favourite)",
+      "Crimson cup a birthday cake kaata",
+      "Final gift (Lipstick) khuja",
+      "Sunsilk Power Shot",
+      "Sheglam Setting Spray",
+      "Guerniss Lip Liner",
+      "Revlon Matte 436 Dashing Brown Lipstick",
+      "Haat dhore Haata",
+      "Rickshay Haat dhore thaka and video",
+      "Bashar samne drop kora",
+      "Bashar samne Flower"
+    ],
+    "note": "জন্মদিনের আগের ফাইনাল উদযাপন। অবশেষে ৫০ দিনের Countdown শেষ পর্যায়ে চলে আসলো। আর কিছু মুহূর্ত পরেই সেই কাঙ্ক্ষিত মুহূর্ত – আপনার জন্মদিন। তার আগে চললো তিন দিন ব্যাপী জন্মদিন পালন।\nজানি না কতটুকু পেরেছি... নিজের সামর্থ্যের সবটুকু দিয়ে আপনার এই জন্মদিন টা কালারফুল করে তুলতে চেয়েছি। আপনার লাইফের সব পছন্দের জিনিস একত্র করতে চেয়েছি, আপনার মুখের হাসিটা চেয়েছি ভীষণভাবে। জীবনের কোনো কিছুতে আপনার কোনো অপূর্ণতা না থাকুক, এটাই চাওয়া এবং প্রার্থনা।\nআমি অনেক বেশি পরিপূর্ণতা অনুভব করছি। আমি এই দিনটা পর্যন্ত ভীষণ ভাবে বাঁচতে চেয়েছি। আজকের পর জীবনের প্রতি আমার হয়তো আর তেমন কোনো চাওয়া পাওয়া নেই। আপনার হাসিমুখেই সকল পরিপূর্ণতা।\nশুভ জন্মদিন। অনেক অনেক ভালো থাকুন, শুভকামনা সবসময়।",
+    "photos": [
+      "m53-cake",
+      "m53-v",
+      "m53-mocha",
+      "m53-selfie",
+      "m53-shop",
+      "m53-hands",
+      "m53-cakebox",
+      "m53-gifts"
+    ],
+    "video": "meet53",
+    "poster": "meet53",
+    "best": true
   }
 ];
