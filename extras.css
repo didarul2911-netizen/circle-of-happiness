@@ -701,3 +701,24 @@ body.xp-on .snd-btn { top: max(.75rem, env(safe-area-inset-top)); bottom: auto; 
 .ce-grid figure { position: relative; margin: 0; min-height: 0; }
 .ce-grid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border: .22rem solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
 .ce-grid figcaption { position: absolute; left: .3rem; bottom: .3rem; padding: .05rem .4rem; border-radius: .25rem; background: rgba(184,63,114,.92); color: #fff; font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: .62rem; }
+
+/* ===== 5 Dec night: orbits instead of the sunflower ===== */
+#flower .orb-track { fill: none; stroke: #C9A46A; stroke-opacity: .45; stroke-width: .8; stroke-dasharray: 1.5 3.5; }
+#flower .orb-lab { font-family: "Noto Sans Bengali", sans-serif; font-size: 7.5px; font-weight: 700; fill: #9A6A3A; paint-order: stroke; stroke: #FFF8EC; stroke-width: 3px; }
+#flower .orb-ring { transform-origin: 0 0; animation: orbSpin var(--spin) linear infinite; animation-direction: normal; }
+#flower .orb-ring[style*="--dir:-1"] { animation-direction: reverse; }
+#flower .orb-up { transform-box: fill-box; transform-origin: center; animation: orbSpin var(--spin) linear infinite reverse; }
+#flower .orb-ring[style*="--dir:-1"] .orb-up { animation-direction: normal; }
+#flower .seed .s { fill: #FFF3D6; stroke: #C9A46A; stroke-width: 1.2; }
+#flower .seed .num { fill: #6E4A26; font-weight: 700; }
+#flower .seed.best .s { fill: var(--churi); stroke: #A93A66; }
+#flower .seed.best .num { fill: #fff; }
+#flower .seed:hover .s, #flower .seed:focus-visible .s { fill: var(--sun); }
+#flower:hover .orb-ring, #flower:hover .orb-up, #flower:active .orb-ring, #flower:active .orb-up { animation-play-state: paused; }
+#flower .orb-core { animation: orbPulse 4s ease-in-out infinite; transform-origin: 0 0; }
+#flower .orb-glow { animation: orbPulse 4s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbPulse { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { #flower .orb-ring, #flower .orb-up, #flower .orb-core, #flower .orb-glow { animation: none; } }
+.gf-grid .gf-ph:last-child { grid-column: 1 / 3; }
+.gf-grid .gf-ph:last-child img { aspect-ratio: 4 / 3; object-position: 50% 60%; }

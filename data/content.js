@@ -27,30 +27,32 @@ window.CONTENT = {
 
   // চিঠির আগে: টোকা দিলে একটা একটা করে সরে যাবে (cap খালি রাখলে কোনো লেখা দেখাবে না)
   stack: [
+    { img: "d-smile", cap: "" },
     { img: "m53-v", cap: "" },
-    { img: "m53-selfie", cap: "" },
-    { img: "d-neck", cap: "" },
-    { img: "d-up", cap: "" },
-    { img: "d-back", cap: "" },
-    { img: "d-laugh", cap: "" },
-    { img: "d-peek", cap: "" },
+    { img: "m52-best", cap: "" },
     { img: "m51-smile", cap: "" },
-    { img: "m51-laugh", cap: "" },
-    { img: "b-kashful-smile", cap: "" },
-    { img: "blue-jhumka", cap: "" },
-    { img: "b-pink-garden", cap: "" },
-    { img: "b-snap-pink", cap: "" },
-    { img: "b-deck-smile", cap: "" },
-    { img: "glasses-chin", cap: "" },
-    { img: "b-door", cap: "" },
-    { img: "b-pensive", cap: "" },
+    { img: "m47-balloon", cap: "" },
+    { img: "m44-mural", cap: "" },
+    { img: "m40-smile", cap: "" },
     { img: "m38-swing", cap: "" },
-    { img: "m51-sit2", cap: "" },
-    { img: "m51-shy", cap: "" }
+    { img: "b-kashful-smile", cap: "" },
+    { img: "m38-city", cap: "" },
+    { img: "m24-smile", cap: "" },
+    { img: "m24-window", cap: "" },
+    { img: "glasses-chin", cap: "" },
+    { img: "blue-jhumka", cap: "" },
+    { img: "m15-indulge", cap: "" },
+    { img: "b-pensive", cap: "" },
+    { img: "b-snap-pink", cap: "" },
+    { img: "snap-black-floral", cap: "" },
+    { img: "m09-hairclip", cap: "" },
+    { img: "m03-lajuk", cap: "" },
+    { img: "m52-street", cap: "" },
+    { img: "d-up", cap: "" }
   ],
 
   // চিঠির পরে: ছড়ানো ছবি, আঙুল দিয়ে সরানো যায়
-  collage: ["m24-smile", "m47-sunflower", "m38-kash1", "m44-bun", "snap-black-floral", "m49-letter"],
+  collage: ["m24-smile", "m47-balloon", "m38-kash1", "m44-bun", "snap-black-floral", "m49-letter"],
 
   // ----- আমাদের দিনগুলো অংশ -----
   // প্রতি মাসের উপরের ছবি। নতুন মাস হলে এখানে যোগ করো।
@@ -61,7 +63,7 @@ window.CONTENT = {
     "2026-07": "m29-pearlchuri",
     "2026-08": "m32-kitkat",
     "2026-09": "m38-kash1",
-    "2026-10": "m47-sunflower",
+    "2026-10": "m44-mural",
     "2026-11": "m49-letter",
     "2026-12": "m51-smile"
   },
@@ -75,19 +77,15 @@ window.CONTENT = {
     { img: "l-0428", date: "2026-04-28" },
     { img: "l-0504", date: "2026-05-04" },
     { img: "l-0518", date: "2026-05-18" },
-    { img: "l-0518-writeup", date: "2026-05-18" },
     { img: "l-0531", date: "2026-05-31" },
     { img: "l-0601", date: "2026-06-01" },
     { img: "l-0603", date: "2026-06-03" },
     { img: "l-0604", date: "2026-06-04" },
-    { img: "l-0610-orange", date: "2026-06-10" },
     { img: "l-0622-100days", date: "2026-06-22" },
     { img: "l-0630", date: "2026-06-30" },
-    { img: "l-0714", date: "2026-07-14" },
     { img: "l-0728", date: "2026-07-28" },
     { img: "l-0812-suchismita", date: "2026-08-12" },
     { img: "l-1008", date: "2026-10-08" },
-    { img: "l-1013", date: "2026-10-13" },
-    { img: "l-1101", date: "2026-11-01" }
+    { img: "l-1013", date: "2026-10-13" }
   ]
 };

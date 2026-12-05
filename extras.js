@@ -16,9 +16,9 @@
   const stories = [
     { xp: "google", pic: "glasses-chin", text: "গুগলে সার্চ করলেও দেখা যাচ্ছে, " + HEAD },
     { xp: "tv", pic: "m40-smile", text: "টেলিভিশনের খবরেও আজ একটাই খবর" },
-    { xp: "billboard", pic: "b-pink-garden", text: "দেশের রাস্তায় রাস্তায় বিলবোর্ডে জন্মদিনের শুভেচ্ছা" },
+    { xp: "billboard", pic: "m15-indulge", text: "দেশের রাস্তায় রাস্তায় বিলবোর্ডে জন্মদিনের শুভেচ্ছা" },
     { xp: "cinema", pic: "b-kashful-smile", text: "সিনেমা হলের পর্দা খুলতেই ভেসে উঠছে শুভ জন্মদিন" },
-    { xp: "stadium", pic: "m24-smile", text: `স্টেডিয়ামের বড় পর্দায় ${NAME} ১০` },
+    { xp: "stadium", pic: "m23-jersey", text: `স্টেডিয়ামের বড় পর্দায় ${NAME} ১০` },
     { xp: "fireworks", pic: "snap-black-floral", text: "হাতিরঝিলের আকাশে আতশবাজি" },
     { xp: "magazine", pic: "blue-jhumka", text: "জন্মদিন উপলক্ষে বেরিয়েছে বিশেষ ম্যাগাজিন" },
     { xp: "notif", pic: "b-snap-pink", text: "রাত ১২টা থেকে ফোনে আসছে জন্মদিনের নোটিফিকেশন" }
@@ -236,7 +236,7 @@
     stage.innerHTML = `
       <div class="mg-book" id="mgBook">${pages.map((p, k) => `<section class="mg-pg" style="z-index:${pages.length - k}">${p}</section>`).join("")}</div>
       <div class="mg-nav"><button type="button" id="mgPrev" aria-label="আগের পাতা">‹</button><span id="mgNo"></span><button type="button" id="mgNext" aria-label="পরের পাতা">›</button></div>
-      <a class="mg-dl" href="assets/magazine.pdf?v=20261205i" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
+      <a class="mg-dl" href="assets/magazine.pdf?v=20261205j" download="Birthday-Magazine.pdf">⬇ ম্যাগাজিন ডাউনলোড</a>
       <p class="mg-hint">পাতা উল্টাতে ক্লিক বা সোয়াইপ করুন</p>`;
     const pgs = $$(".mg-pg", stage);
     let at = 0;
@@ -298,7 +298,7 @@
         <div class="tv2-stand"></div>
         <div class="tv2-cabinet"></div>
         <p class="tv2-sub" id="tvSub"></p>
-        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205i"></audio>
+        <audio id="tvVo" preload="auto" src="assets/audio/tv-voice.mp3?v=20261205j"></audio>
       </div>`;
     sfx((x) => x.tvOn());
     later(() => { stage.classList.add("on"); sfx((x) => x.newsJingle()); }, calm ? 0 : 700);
@@ -323,8 +323,8 @@
     stage.innerHTML = `
       <div class="st-scene st-real st-arena">
         <div class="st-roof">${"<i></i>".repeat(14)}</div>
-        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205i"></video>
-        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205i"></video></div>
+        <video class="st-pitch-vid" muted loop autoplay playsinline preload="auto" src="assets/video/pitch.mp4?v=20261205j"></video>
+        <div class="st-crowd-v"><video muted loop autoplay playsinline preload="auto" src="assets/video/crowd.mp4?v=20261205j"></video></div>
         <div class="st-score"><span class="fl ar"></span><b>ARG</b><em>1 – 0</em><b>BRA</b><span class="fl br"></span><small>৬৭'</small></div>
         <div class="st-sky"></div>
         <div class="st-tower l"><i></i></div><div class="st-tower r"><i></i></div>
@@ -362,7 +362,7 @@
     }).join("");
     stage.innerHTML = `
       <div class="fw-scene fw-real">
-        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205i" alt="হাতিরঝিল">
+        <img class="fw-bg" src="assets/img/hatirjheel.jpg?v=20261205j" alt="হাতিরঝিল">
         <canvas class="fw-cv" id="fwCv"></canvas>
         <svg class="fw-city" viewBox="0 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bld}
           <path d="M0 196 C 200 150, 420 150, 600 180 S 820 196, 860 190 L 860 200 L 0 200 Z" fill="#0E1530"/>

@@ -42,7 +42,7 @@
     $("#lockDate").textContent = DAYS[d.getUTCDay()] + ", " + bn(d.getUTCDate()) + " " + MONTHS[d.getUTCMonth()];
     const notif = $("#notif");
     if (isUnlocked()) {
-      $("#notifTitle").textContent = `শুভ জন্মদিন, ${C.callName} 🌻`;
+      $("#notifTitle").textContent = `শুভ জন্মদিন, ${C.callName} 🎂`;
       $("#notifText").textContent = "আপনার জন্য ছোট্ট একটা জিনিস বানিয়েছি। ছুঁয়ে খুলুন।";
       $("#notifWhen").textContent = "এখন";
       $("#lockHint").textContent = "";
@@ -77,7 +77,7 @@
     if (left === posterDay) return;
     posterDay = left;
     $("#posterBtnDay").textContent = bn(dhakaNow.getUTCDate());
-    posterImg.src = `assets/posters/d${left}.jpg?v=20261205i`;
+    posterImg.src = `assets/posters/d${left}.jpg?v=20261205j`;
     posterImg.alt = `আর ${bn(left)} দিনের পোস্টার`;
   }
   function closePoster() { posterView.hidden = true; posterBtn.focus({ preventScroll: true }); }
@@ -89,7 +89,7 @@
   /* ---------- Appointment letter (until the gift opens) ---------- */
   function openLetter() {
     const li = $("#letterImg");
-    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205i";
+    if (!li.getAttribute("src")) li.src = "assets/letters/appointment.jpg?v=20261205j";
     letterView.hidden = false; letterView.scrollTop = 0; $("#letterClose").focus();
   }
   function closeLetter() { letterView.hidden = true; letterBtn.focus({ preventScroll: true }); }
@@ -457,61 +457,71 @@
     return `<button type="button" data-lb="letters" data-k="${k}" style="--r:${r}deg" aria-label="${fmtDate(l.date, false)}-এর চিঠি"><img loading="lazy" src="${img(l.img)}" alt=""><small>${fmtDate(l.date, false)}</small></button>`;
   }).join("");
 
-  /* ---------- Sunflower ---------- */
+  /* ---------- Orbits: her photo in the middle, one ring per month, one pearl per meet ---------- */
   function buildFlower(svg) {
-    const N = MEETS.length;
-    const R = 118;
-    const c = R / Math.sqrt(N + 0.5);
-    const sr = Math.min(c * 0.47, 14);
-    const golden = Math.PI * (3 - Math.sqrt(5));
     const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-    const petals = el("g", {});
-    [{ n: 21, len: 84, w: 30, col: "#E59E0C", off: 0 }, { n: 21, len: 92, w: 27, col: "#F2B01E", off: Math.PI / 21 }].forEach((rg, ri) => {
-      for (let i = 0; i < rg.n; i++) {
-        const a = (i / rg.n) * Math.PI * 2 + rg.off;
-        const deg = (a * 180) / Math.PI + 90;
-        const holder = el("g", { transform: `rotate(${deg - 180}) translate(0 ${-(R - 6)})` });
-        holder.appendChild(el("path", {
-          class: "petal",
-          d: `M0 0 C ${-rg.w / 2} ${-rg.len * 0.35}, ${-rg.w / 2.4} ${-rg.len * 0.85}, 0 ${-rg.len} C ${rg.w / 2.4} ${-rg.len * 0.85}, ${rg.w / 2} ${-rg.len * 0.35}, 0 0 Z`,
-          fill: rg.col, style: `--d:${(ri * 0.15 + i * 0.02).toFixed(2)}s`
-        }));
-        petals.appendChild(holder);
-      }
-    });
-    svg.appendChild(petals);
-    svg.appendChild(el("circle", { r: R + 6, fill: "#3B2410" }));
-    svg.appendChild(el("circle", { r: R + 2, fill: "#6E4A26" }));
-    const seeds = el("g", {});
+    const MN = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+    const months = [];
     MEETS.forEach((m, i) => {
-      const r = c * Math.sqrt(i + 0.5), a = i * golden;
-      const pos = el("g", { transform: `translate(${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)})` });
-      const g = el("g", { class: "seed" + (m.best ? " best" : ""), tabindex: "0", role: "button", "aria-label": `${ord(m.n)} দেখা, ${fmtDate(m.date)}`, style: `--d:${(0.6 + i * 0.035).toFixed(2)}s` });
-      pos.appendChild(g);
-      g.appendChild(el("circle", { class: "ring", r: (c * 0.5).toFixed(1) }));
-      g.appendChild(el("circle", { class: "s", r: sr.toFixed(1) }));
-      if (sr >= 6.5) {
-        const t = el("text", { class: "num", "text-anchor": "middle", "dominant-baseline": "central", "font-size": (sr * 0.95).toFixed(1) });
-        t.textContent = bn(m.n); g.appendChild(t);
-      }
-      const open = () => openMeet(i);
-      g.addEventListener("click", open);
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-      seeds.appendChild(pos);
+      const k = m.date.slice(0, 7);
+      let g = months.find((x) => x.k === k);
+      if (!g) months.push(g = { k, list: [] });
+      g.list.push(i);
     });
-    svg.appendChild(seeds);
+    const R0 = 70, R1 = 198, step = months.length > 1 ? (R1 - R0) / (months.length - 1) : 0;
+    const defs = el("defs", {});
+    defs.innerHTML = `<clipPath id="orbClip"><circle r="52"/></clipPath>
+      <radialGradient id="orbGlow"><stop offset=".55" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="orbGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D774"/><stop offset=".5" stop-color="#D9578C"/><stop offset="1" stop-color="#7A5CFF"/></linearGradient>`;
+    svg.appendChild(defs);
+    svg.appendChild(el("circle", { r: 66, fill: "url(#orbGlow)", class: "orb-glow" }));
+    let d = 0.4;
+    months.forEach((mo, ri) => {
+      const r = R0 + ri * step;
+      const ring = el("g", { class: "orb-ring", style: `--spin:${(150 + ri * 22)}s;--dir:${ri % 2 ? -1 : 1}` });
+      ring.appendChild(el("circle", { class: "orb-track", r: r.toFixed(1) }));
+      const [y, mm] = mo.k.split("-").map(Number);
+      const lab = el("text", { class: "orb-lab", y: (-r - 0.5).toFixed(1), "text-anchor": "middle", "dominant-baseline": "central" });
+      lab.textContent = MN[mm - 1];
+      ring.appendChild(lab);
+      const n = mo.list.length, gap = 0.30;                    // leave a gap at the top for the month name
+      mo.list.forEach((i, j) => {
+        const m = MEETS[i];
+        const a = -Math.PI / 2 + gap + ((j + 0.5) / n) * (Math.PI * 2 - 2 * gap);
+        const pos = el("g", { transform: `translate(${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)})` });
+        const g = el("g", { class: "seed" + (m.best ? " best" : ""), tabindex: "0", role: "button", "aria-label": `${ord(m.n)} দেখা, ${fmtDate(m.date)}`, style: `--d:${(d += 0.03).toFixed(2)}s` });
+        const keep = el("g", { class: "orb-up" });             // counter-rotates so numbers stay upright
+        keep.appendChild(el("circle", { class: "ring", r: 11 }));
+        keep.appendChild(el("circle", { class: "s", r: 7.2 }));
+        const t = el("text", { class: "num", "text-anchor": "middle", "dominant-baseline": "central", "font-size": "6.6" });
+        t.textContent = bn(m.n); keep.appendChild(t);
+        g.appendChild(keep); pos.appendChild(g);
+        const open = () => openMeet(i);
+        g.addEventListener("click", open);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        ring.appendChild(pos);
+      });
+      svg.appendChild(ring);
+    });
+    const core = el("g", { class: "orb-core" });
+    core.appendChild(el("circle", { r: 57, fill: "url(#orbGold)" }));
+    core.appendChild(el("circle", { r: 53.5, fill: "#FFF8EC" }));
+    const ph = el("image", { href: img(C.heroPhoto), x: -52, y: -60, width: 104, height: 140, preserveAspectRatio: "xMidYMin slice", "clip-path": "url(#orbClip)" });
+    core.appendChild(ph);
+    svg.appendChild(core);
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { svg.classList.add("bloom"); io.disconnect(); } }), { threshold: 0.3 });
     io.observe(svg);
   }
-  function drawMiniFlower(g) {
-    for (let i = 0; i < 12; i++) {
-      const e = document.createElementNS(NS, "ellipse");
-      e.setAttribute("cx", 20); e.setAttribute("cy", 9); e.setAttribute("rx", 3.6); e.setAttribute("ry", 7);
-      e.setAttribute("fill", "#F2B01E"); e.setAttribute("transform", `rotate(${i * 30} 20 20)`);
-      g.appendChild(e);
+  function drawMiniFlower(g) {                                 // tiny version for the lock-screen notification icon
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", (20 + Math.cos(a) * 13).toFixed(1)); c.setAttribute("cy", (20 + Math.sin(a) * 13).toFixed(1));
+      c.setAttribute("r", i % 3 ? 2.2 : 3); c.setAttribute("fill", i % 3 ? "#F2B01E" : "#D9578C");
+      g.appendChild(c);
     }
     const c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", 20); c.setAttribute("cy", 20); c.setAttribute("r", 7); c.setAttribute("fill", "#5B3A1E");
+    c.setAttribute("cx", 20); c.setAttribute("cy", 20); c.setAttribute("r", 6.5); c.setAttribute("fill", "#D9578C");
     g.appendChild(c);
   }
 
