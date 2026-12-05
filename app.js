@@ -43,7 +43,7 @@
     const notif = $("#notif");
     if (isUnlocked()) {
       $("#notifTitle").textContent = `শুভ জন্মদিন, ${C.callName} 🎂`;
-      $("#notifText").textContent = "আপনার জন্য ছোট্ট একটা জিনিস বানিয়েছি। ছুঁয়ে খুলুন।";
+      $("#notifText").textContent = "আপনার জন্য ছোট্ট একটা জিনিস বানিয়েছি। ক্লিক করুন।";
       $("#notifWhen").textContent = "এখন";
       $("#lockHint").textContent = "";
       notif.disabled = false;
